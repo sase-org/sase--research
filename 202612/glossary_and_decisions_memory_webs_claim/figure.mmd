@@ -1,0 +1,26 @@
+---
+title: "How do glossary and decisions share a shape?"
+accTitle: "Glossary and decisions memory webs"
+accDescr: "A glossary of terms to look up and a ledger of decisions to cite both keep names in every agent prompt and fetch a body by keyword only when the work needs it."
+config:
+  flowchart:
+    rankSpacing: 14
+    nodeSpacing: 18
+    wrappingWidth: 260
+---
+flowchart TD
+  G["`**Glossary**<br/>Look up a term`"]
+  D["`**Decisions**<br/>Cite a claim`"]
+  W["`**Memory web**<br/>One shared shape`"]
+  I["`**Names in every prompt**`"]
+  B["`**Body fetched by keyword**`"]
+  G --> W
+  D --> W
+  W --> I
+  W --> B
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  class G,D focus
+  class W decision
+  class I,B outcome
