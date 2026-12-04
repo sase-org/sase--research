@@ -1,0 +1,37 @@
+---
+title: "Where are the 65 zettels in the writing pipeline?"
+accTitle: "Blog zettel editorial pipeline"
+accDescr: "All 65 records remain in Seed. The draft-or-cut project is blocked, so nothing has moved to Draft, Ready, Placed, Later, or Cut."
+config:
+  flowchart:
+    rankSpacing: 14
+    nodeSpacing: 18
+    wrappingWidth: 220
+---
+flowchart TD
+  SEED["`**Seed**<br/>65 zettels`"]
+  BLOCK{{"`**Can draft-or-cut run?**`"}}
+  DRAFT["`**Draft**<br/>empty`"]
+  READY["`**Ready**<br/>empty`"]
+  PLACED["`**Placed**<br/>in the post`"]
+  PARK["`**Later or Cut**`"]
+  SEED ==> BLOCK
+  BLOCK -->|"No: 35 blocked tasks"| SEED
+  BLOCK -.->|"If unblocked"| DRAFT
+  DRAFT -.-> READY
+  READY -.-> PLACED
+  READY -.-> PARK
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  classDef proposed stroke-dasharray:5 3
+  class SEED focus
+  class BLOCK decision
+  class DRAFT muted
+  class DRAFT proposed
+  class READY muted
+  class READY proposed
+  class PLACED muted
+  class PLACED proposed
+  class PARK muted
+  class PARK proposed
