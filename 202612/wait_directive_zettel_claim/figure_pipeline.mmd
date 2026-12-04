@@ -1,0 +1,20 @@
+---
+title: "How does %wait turn a Markdown file into a pipeline?"
+accTitle: "Wait directive pipeline"
+accDescr: "Each Markdown segment is an agent. %wait parks the next launch until the named agent completes successfully, fail-closed."
+config:
+  flowchart:
+    rankSpacing: 16
+    nodeSpacing: 28
+    wrappingWidth: 260
+---
+flowchart LR
+  PLAN["`**plan**<br/>writes the plan`"]
+  CODE["`**code**<br/>implements it`"]
+  REVIEW["`**review**<br/>checks the diff`"]
+  PLAN -->|"%wait:plan"| CODE
+  CODE -->|"%wait:code"| REVIEW
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  class PLAN,CODE focus
+  class REVIEW outcome

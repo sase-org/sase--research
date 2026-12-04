@@ -1,0 +1,30 @@
+---
+title: "Which wait story does this zettel own?"
+accTitle: "Wait story routing"
+accDescr: "Human checkpoints go to the gate record, long commands to single-turn notes, session continuation to fork, and prompt-language launch ordering to The Wait Directive under macros."
+config:
+  flowchart:
+    rankSpacing: 14
+    nodeSpacing: 16
+    wrappingWidth: 260
+---
+flowchart TD
+  Q1{{"`**Human checkpoint?**`"}}
+  Q2{{"`**Long command?**`"}}
+  Q3{{"`**Continue a session?**`"}}
+  GATE["`**gate**<br/>A Gate Never Blocks`"]
+  MON["`**turn notes**<br/>monitor handoff`"]
+  FORK["`**turn**<br/>The Fork Macro`"]
+  WAIT["`**macros**<br/>The Wait Directive`"]
+  Q1 -->|Yes| GATE
+  Q1 -->|No| Q2
+  Q2 -->|Yes| MON
+  Q2 -->|No| Q3
+  Q3 -->|Yes| FORK
+  Q3 -->|No| WAIT
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  class Q1,Q2,Q3 decision
+  class GATE,MON,FORK muted
+  class WAIT outcome
