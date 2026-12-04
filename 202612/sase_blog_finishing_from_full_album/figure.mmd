@@ -1,0 +1,35 @@
+---
+title: "Now that the album is full, which path produces the post?"
+accTitle: "Finishing route after a full SASE blog zettel album"
+accDescr: "If a spoken claim has no card, add one seed. Otherwise freeze the album, cut a spine, dictate into contents, review with word counts, and polish the intro last. The stalled 7-wave drafts chain is deleted into the cut pass."
+config:
+  layout: dagre
+  flowchart:
+    rankSpacing: 10
+    nodeSpacing: 16
+    wrappingWidth: 200
+---
+flowchart TD
+  Q1{{"`**Missing a spoken claim?**`"}}
+  SEED["`**Add one seed**<br/>Then freeze`"]
+  FREEZE["`**Freeze the album**<br/>65 cards, workbench only`"]
+  CUT["`**Cut pass**<br/>spine, mention, later, cut`"]
+  DICTATE["`**Dictate into contents**<br/>one section per sitting`"]
+  REVIEW["`**Wave review**<br/>word counts decide the rest`"]
+  V1["`**v1 draft**<br/>intro last, agents fact-check`"]
+  WAVES["`**7-wave drafts chain**<br/>draft or cut all 65`"]
+  Q1 -->|Yes| SEED
+  Q1 -->|No| FREEZE
+  SEED --> FREEZE
+  FREEZE ==> CUT
+  CUT ==> DICTATE
+  DICTATE ==> REVIEW
+  REVIEW -->|heading earns space| DICTATE
+  REVIEW -->|body exists| V1
+  WAVES -.->|delete this chain| CUT
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef risk fill:#FDECEC,stroke:#C0392B,stroke-width:1.5px,color:#5F1414
+  class Q1 decision
+  class SEED,FREEZE,CUT,DICTATE,REVIEW,V1 outcome
+  class WAVES risk
