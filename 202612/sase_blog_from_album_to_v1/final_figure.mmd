@@ -1,0 +1,34 @@
+---
+title: "Which pipeline turns the full album into a published post?"
+accTitle: "Consensus pipeline from a full zettel album to a published SASE blog post"
+accDescr: "Freeze the album, triage all 65 cards in one sitting, dictate one section per sitting into the contents note, and run a whole-read checkpoint that either sends weak headings back through triage or accepts the v1 draft with the intro written last. A slim launch gate follows. The 35-task wave chain is deleted into the triage pass, and most of the 20-task pre-blog list moves to after launch."
+config:
+  layout: dagre
+  flowchart:
+    rankSpacing: 12
+    nodeSpacing: 16
+    wrappingWidth: 230
+---
+flowchart TD
+  FREEZE["`**Freeze the album**<br/>65 cards become a workbench`"]
+  TRIAGE["`**Triage pass, one sitting**<br/>anchor / fold / later / cut`"]
+  DICTATE["`**Dictate one section per sitting**<br/>into sase_blog_contents.md`"]
+  CHECK{{"`**Reads as one argument?**`"}}
+  V1["`**v1 draft**<br/>intro written last`"]
+  GATE["`**Slim launch gate**<br/>facts, links, security caveat`"]
+  WAVES["`**35-task wave chain**<br/>covers 28 of 65 cards`"]
+  PREBLOG["`**20-task pre-blog list**<br/>mostly product work`"]
+  FREEZE ==> TRIAGE
+  TRIAGE ==> DICTATE
+  DICTATE --> CHECK
+  CHECK -->|"no: re-tier weak headings"| TRIAGE
+  CHECK -->|"yes"| V1
+  V1 --> GATE
+  WAVES -.->|"delete this chain"| TRIAGE
+  PREBLOG -.->|"split: most moves post-launch"| GATE
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef risk fill:#FDECEC,stroke:#C0392B,stroke-width:1.5px,color:#5F1414
+  class CHECK decision
+  class FREEZE,TRIAGE,DICTATE,V1,GATE outcome
+  class WAVES,PREBLOG risk
