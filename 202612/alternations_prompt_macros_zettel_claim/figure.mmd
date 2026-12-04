@@ -1,0 +1,26 @@
+---
+title: "Which prompt-language construct should this launch use?"
+accTitle: "Alternations, waits, and repeats"
+accDescr: "Alternations launch variant agents in parallel from one prompt; waits sequence agents; repeats copy the same prompt serially."
+config:
+  flowchart:
+    rankSpacing: 12
+    nodeSpacing: 16
+    wrappingWidth: 260
+---
+flowchart TD
+  Q1{{"`**Same prompt or variants?**`"}}
+  Q2{{"`**Parallel or sequenced?**`"}}
+  REPEAT["`**Repeat**<br/>N copies, serial`"]
+  ALT["`**Alternations**<br/>Cartesian variants, parallel`"]
+  WAIT["`**Wait / segments**<br/>Later after earlier`"]
+  Q1 -->|Same prompt| REPEAT
+  Q1 -->|Variants| Q2
+  Q2 -->|Parallel| ALT
+  Q2 -->|Sequenced| WAIT
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  class Q1,Q2 decision
+  class ALT focus
+  class REPEAT,WAIT outcome
