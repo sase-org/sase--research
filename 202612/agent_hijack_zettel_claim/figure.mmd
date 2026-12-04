@@ -1,0 +1,28 @@
+---
+title: "What does a hijack stop, and what does it keep?"
+accTitle: "Agent hijack stops the process and holds the workspace"
+accDescr: "A hijack stops the occupying process and holds the numbered workspace until a successor continues in that clone or a snapshot-backed restart or dismiss releases it."
+config:
+  flowchart:
+    rankSpacing: 14
+    nodeSpacing: 18
+    wrappingWidth: 260
+---
+flowchart TD
+  OCC["`**Occupying turn**<br/>Live process holds the clone`"]
+  STOP["`**Hijack**<br/>Stop the process, pin the claim`"]
+  HELD["`**HIJACKED**<br/>Workspace still held`"]
+  Q{{"`**Keep the work?**`"}}
+  KEEP["`**Continue or Escalate**<br/>New turn in the same clone`"]
+  SNAP["`**Restart or Dismiss**<br/>Snapshot, then release`"]
+  OCC ==> STOP
+  STOP ==> HELD
+  HELD ==> Q
+  Q -->|Yes| KEEP
+  Q -->|No| SNAP
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  class OCC,STOP focus
+  class Q decision
+  class HELD,KEEP,SNAP outcome
