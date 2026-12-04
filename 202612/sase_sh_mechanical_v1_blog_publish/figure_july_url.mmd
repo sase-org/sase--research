@@ -1,0 +1,29 @@
+---
+title: "Should the v1 essay reuse the July URL?"
+accTitle: "July blog URL reuse versus a new slug"
+accDescr: "Deleting the July prose is already decided. Reusing its slug leaves the RSS guid unchanged so feed readers miss the launch. A new slug, three 301s, and an update to the one-post deploy check makes the created feed emit a new item."
+config:
+  layout: dagre
+  flowchart:
+    rankSpacing: 16
+    nodeSpacing: 20
+    wrappingWidth: 230
+---
+flowchart TD
+  DROP["`**Drop July prose**<br/>User already decided`"]
+  Q{{"`**Need a new RSS item?**`"}}
+  REUSE["`**Overwrite the July slug**<br/>Created-feed guid stays put`"]
+  NEW["`**New slug + 301 old paths**<br/>Created feed gets a new guid`"]
+  CI["`**Update the one-post check**<br/>Justfile still asserts exactly one live post`"]
+  DROP ==> Q
+  Q -->|No| REUSE
+  Q -->|Yes| NEW
+  NEW ==> CI
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef risk fill:#FDECEC,stroke:#C0392B,stroke-width:1.5px,color:#5F1414
+  class DROP focus
+  class Q decision
+  class NEW,CI outcome
+  class REUSE risk

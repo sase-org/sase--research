@@ -1,0 +1,38 @@
+---
+title: "Once the manuscript is filled, which publish steps can a script own?"
+accTitle: "Mechanical versus human steps after the SASE manuscript is filled"
+accDescr: "A converter refuses leftover TODOs, writes the MkDocs post and a publish pack, then a strict build deploys sase.sh and RSS. DEV can use an API with a canonical URL. Hacker News, X, and LinkedIn stay with a person."
+config:
+  layout: dagre
+  flowchart:
+    rankSpacing: 14
+    nodeSpacing: 18
+    wrappingWidth: 220
+---
+flowchart TD
+  MS["`**Filled manuscript**<br/>sase_blog_contents.md`"]
+  GATE{{"`**Clean of TODOs and arrows?**`"}}
+  FAIL["`**Converter refuses**<br/>Fix the manuscript`"]
+  CONV["`**Write MkDocs post + pack**<br/>Local just recipe`"]
+  LAND["`**Land on master**<br/>docs-deploy workflow`"]
+  LIVE["`**Live URL + RSS item**<br/>Canonical sase.sh post`"]
+  CHAN{{"`**Channel needs a person?**`"}}
+  RSS["`**RSS is automatic**<br/>Optional DEV API`"]
+  HUMAN["`**Person posts**<br/>HN, X, LinkedIn, Hashnode`"]
+  MS ==> GATE
+  GATE -->|No| FAIL
+  FAIL --> MS
+  GATE -->|Yes| CONV
+  CONV ==> LAND
+  LAND ==> LIVE
+  LIVE --> CHAN
+  CHAN -->|No| RSS
+  CHAN -->|Yes| HUMAN
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef risk fill:#FDECEC,stroke:#C0392B,stroke-width:1.5px,color:#5F1414
+  class MS,CONV,LAND,LIVE focus
+  class GATE,CHAN decision
+  class RSS,HUMAN outcome
+  class FAIL risk
