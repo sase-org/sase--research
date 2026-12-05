@@ -1,0 +1,34 @@
+---
+title: "What are the five answers of a tale plan gate?"
+accTitle: "Five answers of a tale plan gate"
+accDescr: "Three ways out. The AND branch fans into three answers; reject and feedback are singleton buttons; commit-alone launches nobody."
+config:
+  flowchart:
+    rankSpacing: 12
+    nodeSpacing: 16
+    wrappingWidth: 170
+---
+flowchart TD
+  Q{{"`**Which way out?**`"}}
+  AND["`**approve AND commit**<br/>ticked by default`"]
+  BOTH["`**approve+commit**<br/>archive and next coder`"]
+  APP["`**approve**<br/>coder, no archive`"]
+  COM["`**commit**<br/>archive, nobody`"]
+  REJ["`**reject**<br/>nobody`"]
+  FB["`**feedback**<br/>next: replanner`"]
+  Q -->|"AND branch"| AND
+  AND -->|"both"| BOTH
+  AND -->|"approve only"| APP
+  AND -->|"commit only"| COM
+  BOTH ~~~ APP
+  APP ~~~ COM
+  Q -->|"reject"| REJ
+  Q -->|"feedback"| FB
+  REJ ~~~ FB
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef risk fill:#FDECEC,stroke:#C0392B,stroke-width:1.5px,color:#5F1414
+  class Q decision
+  class AND,BOTH,APP,FB focus
+  class COM,REJ risk
