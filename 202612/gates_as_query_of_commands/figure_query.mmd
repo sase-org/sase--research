@@ -1,0 +1,32 @@
+---
+title: "How does a reviewer answer a gate query?"
+accTitle: "Answering a gate query"
+accDescr: "OR is exclusive ways out. AND is a bundle on one way. Answering picks a non-empty subset of exactly one branch and runs those commands in order."
+config:
+  flowchart:
+    rankSpacing: 14
+    nodeSpacing: 18
+    wrappingWidth: 260
+---
+flowchart TD
+  Q1{{"`**Which way out?**`"}}
+  AND["`**AND branch**<br/>independently selectable`"]
+  REJ["`**reject**<br/>one command`"]
+  FB["`**feedback**<br/>one command`"]
+  Q2{{"`**Thin the bundle?**`"}}
+  RUN["`**Run subset in order**`"]
+  ONCE["`**One response.json**`"]
+  Q1 -->|"approve AND commit"| AND
+  Q1 -->|reject| REJ
+  Q1 -->|feedback| FB
+  AND --> Q2
+  Q2 -->|"any non-empty subset"| RUN
+  REJ --> RUN
+  FB --> RUN
+  RUN --> ONCE
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  class Q1,Q2 decision
+  class AND,REJ,FB focus
+  class RUN,ONCE outcome
