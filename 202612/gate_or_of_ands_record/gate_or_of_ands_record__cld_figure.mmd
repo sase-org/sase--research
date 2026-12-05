@@ -1,0 +1,33 @@
+---
+title: "What does one gate query decide?"
+accTitle: "The tale plan gate as an OR of ANDs"
+accDescr: "The query (approve AND commit) OR reject OR feedback. Picking a branch selects which commands run, in order, and which agent, if any, runs next."
+config:
+  flowchart:
+    rankSpacing: 26
+    nodeSpacing: 12
+    wrappingWidth: 220
+---
+flowchart TD
+  Q{{"`**Which branch?**`"}}
+  AC["`**approve AND commit**<br/>tick either or both;<br/>run in order, stop<br/>at the first failure`"]
+  R["`**reject**`"]
+  F["`**feedback**<br/>with my note`"]
+  CODER["`**Coder agent**<br/>implements it`"]
+  SAVED["`**Plan saved**<br/>no agent`"]
+  REPLAN["`**Replanner**<br/>revises it`"]
+  STOP["`**Session ends**<br/>no agent`"]
+  Q -->|"OR"| AC
+  Q -->|"OR"| R
+  Q -->|"OR"| F
+  Q -.->|"no answer:<br/>timeout, stop"| STOP
+  AC -->|"approve<br/>ticked"| CODER
+  AC -->|"commit<br/>only"| SAVED
+  R --> STOP
+  F --> REPLAN
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  class Q decision
+  class AC,R,F focus
+  class CODER,SAVED,REPLAN,STOP outcome
