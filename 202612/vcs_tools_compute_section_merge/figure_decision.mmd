@@ -1,0 +1,30 @@
+---
+title: "Should the album merge VCS with Tools + Compute?"
+accTitle: "Album merge routing"
+accDescr: "Three yes-or-no tests: same product layer, too many spine headings, or a misplaced card. Same-layer is the only merge path. Heading count combines in the spine only. A misplaced card moves. Otherwise keep both album sections."
+config:
+  flowchart:
+    rankSpacing: 10
+    nodeSpacing: 10
+    wrappingWidth: 200
+---
+flowchart TD
+  Q1{{"`**Same product layer?**`"}}
+  Q2{{"`**Too many spine H3s?**`"}}
+  Q3{{"`**One card misplaced?**`"}}
+  MERGE["`**Merge album choices**`"]
+  SPINE["`**Combine in the spine only**`"]
+  MOVE["`**Move that card**`"]
+  KEEP["`**Keep both album sections**`"]
+  Q1 -->|Yes| MERGE
+  Q1 -->|No| Q2
+  Q2 -->|Yes| SPINE
+  Q2 -->|No| Q3
+  Q3 -->|Yes| MOVE
+  Q3 -->|No| KEEP
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef risk fill:#FDECEC,stroke:#C0392B,stroke-width:1.5px,color:#5F1414
+  class Q1,Q2,Q3 decision
+  class SPINE,MOVE,KEEP outcome
+  class MERGE risk

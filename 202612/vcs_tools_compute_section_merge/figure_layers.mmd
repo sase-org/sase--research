@@ -1,0 +1,26 @@
+---
+title: "Are VCS and Tools + Compute the same factory layer?"
+accTitle: "VCS versus Tools plus Compute layers"
+accDescr: "Two stacked factory layers. Commit tags and workspaces are repo-global. ToolRuns and machine scheduling are machine-local. Agents run commands in workspaces, so the layers touch without being one section."
+config:
+  flowchart:
+    rankSpacing: 10
+    nodeSpacing: 10
+    wrappingWidth: 220
+---
+flowchart TB
+  subgraph VCS["Projects and commits · key project"]
+    CT["`**Commit Tags**<br/>repo-global identity`"]
+    WS["`**One Workspace Per Agent**<br/>numbered clone`"]
+  end
+  subgraph TOOLS["Tools and compute · key tools"]
+    TR["`**Every Command Is a Record**<br/>machine-local ToolRun`"]
+    MB["`**The Machine Is the Bottleneck**<br/>cluster scheduling`"]
+  end
+  VCS -->|"agents run commands in workspaces"| TOOLS
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  class CT,WS focus
+  class TR,MB outcome
+  style VCS fill:none,stroke:#3B78C2
+  style TOOLS fill:none,stroke:#2E7D4F
