@@ -1,0 +1,26 @@
+---
+title: "Where does this extra question live?"
+accTitle: "Where an extra gate question lives"
+accDescr: "A question that runs a different command becomes an option in the query. A value the same command needs becomes an input on that option. A look that must not answer the gate becomes an action."
+config:
+  flowchart:
+    rankSpacing: 14
+    nodeSpacing: 18
+    wrappingWidth: 260
+---
+flowchart TD
+  Q1{{"`**Different command?**`"}}
+  Q2{{"`**Same command needs a value?**`"}}
+  OPT["`**Option in the query**<br/>approve versus commit`"]
+  INP["`**Input on the option**<br/>coder model, plan decision`"]
+  ACT["`**Action, never answers**<br/>Edit plan`"]
+  Q1 -->|Yes| OPT
+  Q1 -->|No| Q2
+  Q2 -->|Yes| INP
+  Q2 -->|No| ACT
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  class Q1,Q2 decision
+  class OPT,INP outcome
+  class ACT focus
