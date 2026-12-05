@@ -1,0 +1,31 @@
+---
+title: "Where does each plan-gate answer go?"
+accTitle: "Plan gate routing"
+accDescr: "The tale plan gate query (approve AND commit) OR reject OR feedback has five answers plus unanswered outcomes; each names its next turn."
+config:
+  flowchart:
+    rankSpacing: 34
+    nodeSpacing: 10
+    wrappingWidth: 150
+---
+flowchart TD
+  Q{{"`**Which way out?**`"}}
+  T{{"`**Boxes ticked?**`"}}
+  FB["`**FEEDBACK**<br/>Replanner turn, same session`"]
+  NONE["`**REJECTED, TIMED OUT, CANCELLED, FAILED**<br/>No agent`"]
+  TA["`**TALE APPROVED**<br/>Commit plan, launch coder`"]
+  PA["`**PLAN APPROVED**<br/>Launch coder, no commit`"]
+  PC["`**PLAN COMMITTED**<br/>Save plan, no agent`"]
+  Q -->|"approve AND commit"| T
+  Q -->|"feedback,<br/>text required"| FB
+  Q -->|"reject"| NONE
+  Q -.->|"nobody answers"| NONE
+  T ==>|"both, the default"| TA
+  T -->|"approve only"| PA
+  T -->|"commit only"| PC
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  class Q,T decision
+  class TA,PA,FB outcome
+  class PC,NONE muted
