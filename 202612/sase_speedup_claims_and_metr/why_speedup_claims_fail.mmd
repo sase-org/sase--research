@@ -1,0 +1,29 @@
+---
+title: "Why can't 'SASE makes me N× faster' be defended?"
+accTitle: "Every evidence route for a SASE speedup claim fails"
+accDescr: "A claim that SASE makes Bryan N times faster needs evidence. Self-report, before-and-after timing, agent output counts, and a controlled study each fail for a documented reason, so readers argue about the number instead of the ideas."
+config:
+  flowchart:
+    rankSpacing: 30
+    nodeSpacing: 10
+    wrappingWidth: 135
+---
+flowchart TD
+  Q{{"`**What backs the number?**`"}}
+  FEEL["`**My own sense of speed**<br/>METR devs felt 20% faster; were 19% slower`"]
+  HIST["`**Before vs. after SASE**<br/>Models improved in the same months`"]
+  COUNT["`**Agent output counts**<br/>Tests passing ≠ mergeable work`"]
+  RCT["`**A controlled study**<br/>N = 1; METR: parallel-agent timing unreliable`"]
+  LOSE["`**Readers argue the number**<br/>One METR link rebuts it; the ideas get ignored`"]
+  Q -->|"self-report"| FEEL
+  Q -->|"history"| HIST
+  Q -->|"throughput"| COUNT
+  Q -->|"experiment"| RCT
+  FEEL -->|"fails"| LOSE
+  HIST -->|"fails"| LOSE
+  COUNT -->|"fails"| LOSE
+  RCT -->|"fails"| LOSE
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef risk fill:#FDECEC,stroke:#C0392B,stroke-width:1.5px,color:#5F1414
+  class Q decision
+  class FEEL,HIST,COUNT,RCT,LOSE risk
