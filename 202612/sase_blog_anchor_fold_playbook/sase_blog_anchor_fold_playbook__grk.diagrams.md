@@ -4,7 +4,7 @@ Proposals for the swarm linker, not a report. Each diagram restates only what th
 report says.
 
 ```yaml
-source: research:202612/sase_blog_zettel_anchor_fold_actions/sase_blog_zettel_anchor_fold_actions__grk.md
+source: research:202612/sase_blog_anchor_fold_playbook/sase_blog_anchor_fold_playbook__grk.md
 producer: research.83.grk
 check: "mmdc 12.0.0 with the PDF-mirroring config and Puppeteer --no-sandbox rendered 2 of 2 Mermaid diagrams"
 ```
