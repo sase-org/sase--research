@@ -1,0 +1,24 @@
+---
+title: "What do I do with anchors and folds in a sitting?"
+accTitle: "One section sitting for anchor and fold cards"
+accDescr: "Open one section of the article spine beside its album track page. Dictate each anchor as a beat covering lived pain, the SASE answer, one episode, and one trade-off. Weave each fold into the nearest beat as one to three sentences. Mark covered cards placed. The section now exists in the manuscript."
+config:
+  flowchart:
+    rankSpacing: 18
+    nodeSpacing: 20
+    wrappingWidth: 260
+---
+flowchart TD
+  OPEN["`**Open one section**<br/>spine and track page`"]
+  ANC["`**Dictate each Anchor**<br/>pain, answer, episode, trade-off`"]
+  FOL["`**Weave each Fold**<br/>into the nearest beat`"]
+  MARK["`**Mark covered cards Placed**<br/>Later or Cut the rest`"]
+  DONE["`**Section exists**<br/>in the article spine`"]
+  OPEN ==> ANC
+  ANC ==> FOL
+  FOL ==> MARK
+  MARK ==> DONE
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  class OPEN,ANC,FOL focus
+  class MARK,DONE outcome
