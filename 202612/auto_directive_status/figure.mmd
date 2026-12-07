@@ -1,0 +1,46 @@
+---
+title: "Where is the %auto roadmap on Dec 7?"
+accTitle: "Status of the %auto autonomy roadmap"
+accDescr: "P0 and E1 shipped in October and were amended by three user reversals; E2 and E3 were never launched; E4 and E5 wait on triggers."
+config:
+  flowchart:
+    rankSpacing: 22
+    nodeSpacing: 18
+    wrappingWidth: 240
+---
+flowchart TD
+  subgraph DONE["Shipped Oct 8–10"]
+    direction LR
+    P0["`**P0 Truthful %auto**<br/>sase-1id · 6 phases`"]
+    E1["`**E1 One autonomy record**<br/>sase-1ip · 7 phases`"]
+    P0 ==>|"then"| E1
+  end
+  subgraph REV["Your reversals"]
+    direction TB
+    A1["`**Workers launch epics**<br/>Oct 9 · roles = standard`"]
+    A2["`**Agents are not told**<br/>Oct 10 · no prompt text`"]
+    A3["`**Questions always wait**<br/>Oct 24 · never auto-answered`"]
+    A1 ~~~ A2
+    A2 ~~~ A3
+  end
+  subgraph TODO["Not started"]
+    direction TB
+    E2["`**E2 See it, stop it**<br/>brake, alerts, TUI chip`"]
+    E3["`**E3 Named profiles**<br/>config profiles, picker`"]
+    E45["`**E4 Steer · E5 Delegation**<br/>only if triggers fire`"]
+    E2 ~~~ E3
+    E3 -.->|"optional"| E45
+  end
+  DONE -->|"amended by"| REV
+  DONE -.->|"planned next"| TODO
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  classDef proposed stroke-dasharray:5 3
+  class P0,E1 outcome
+  class A1,A2,A3 decision
+  class E2,E3,E45 muted
+  class E2,E3,E45 proposed
+  style DONE fill:none,stroke:#2E7D4F
+  style REV fill:none,stroke:#C77C02
+  style TODO fill:none,stroke:#6B7280,stroke-dasharray:5 3
