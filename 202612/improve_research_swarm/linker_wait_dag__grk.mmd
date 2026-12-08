@@ -1,0 +1,39 @@
+---
+title: "When an image agent runs, what should the linker wait on?"
+accTitle: "Research swarm linker wait graph"
+accDescr: "Today the linker waits on both the lead and the image agent. The proposed graph waits only on the image agent, which already waits on the lead."
+config:
+  flowchart:
+    rankSpacing: 14
+    nodeSpacing: 16
+    wrappingWidth: 240
+---
+flowchart TB
+  subgraph TODAY["Today"]
+    direction TB
+    TF["`**.final lead**<br/>Registers the report`"]
+    TI["`**.image**<br/>Waits on the lead`"]
+    TL["`**.linker**<br/>Needs wait.artifacts`"]
+    TF -->|"then"| TI
+    TI -->|"then"| TL
+    TF -.->|"also waits"| TL
+  end
+  subgraph PROPOSED["Proposed"]
+    direction TB
+    PF["`**.final lead**<br/>Registers the report`"]
+    PI["`**.image**<br/>Sets lead_report var`"]
+    PL["`**.linker**<br/>Reads the companion var`"]
+    PF ==>|"then"| PI
+    PI ==>|"then"| PL
+  end
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  classDef proposed stroke-dasharray:5 3
+  class TF,PF,TI focus
+  class TL,PL outcome
+  class PI muted
+  class PI proposed
+  class PL proposed
+  style TODAY fill:none,stroke:#6B7280
+  style PROPOSED fill:none,stroke:#2E7D4F

@@ -1,0 +1,37 @@
+---
+title: "Where does a 0.25 planner weight leak into the coder?"
+accTitle: "Plan-chain queue-weight inheritance"
+accDescr: "Today the planner's 0.25 weight is copied through the plan gate into the coder claim. The proposed --code boundary stamps a fresh claim at explicit weight 1.0."
+config:
+  flowchart:
+    rankSpacing: 14
+    nodeSpacing: 16
+    wrappingWidth: 240
+---
+flowchart TB
+  subgraph TODAY["Today"]
+    direction TB
+    TP["`**.plan**<br/>Explicit weight 0.25`"]
+    TG["`**Plan gate**<br/>Copies weight and owner`"]
+    TC["`**--code coder**<br/>Reuses claim at 0.25`"]
+    TP -->|"inherits"| TG
+    TG -->|"inherits"| TC
+  end
+  subgraph PROPOSED["Proposed"]
+    direction TB
+    PP["`**.plan**<br/>Explicit weight 0.25`"]
+    PG["`**Plan gate**<br/>May still copy 0.25`"]
+    PC["`**--code coder**<br/>Fresh claim at 1.0`"]
+    PP -->|"inherits"| PG
+    PG -.->|"stamp owner and weight"| PC
+  end
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef risk fill:#FDECEC,stroke:#C0392B,stroke-width:1.5px,color:#5F1414
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef proposed stroke-dasharray:5 3
+  class TP,PP,TG,PG focus
+  class TC risk
+  class PC outcome
+  class PC proposed
+  style TODAY fill:none,stroke:#6B7280
+  style PROPOSED fill:none,stroke:#2E7D4F
