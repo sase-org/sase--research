@@ -1,0 +1,18 @@
+---
+title: "Where do the seven Later recs go if there is no other post?"
+accTitle: "One-post routing for Later zettels"
+accDescr: "Seven Later recs cannot park for a future post. They land in this post on Why a TUI, a short plugin anchor, Plan Mode, the machine-bottleneck beat, or a Future Work close beat."
+config:
+  flowchart:
+    rankSpacing: 18
+    nodeSpacing: 18
+    wrappingWidth: 280
+---
+flowchart TD
+  LATER["`**Seven Later recs**<br/>Later is off for v1`"]
+  DEST["`**Land in this post**<br/>Why a TUI: composer, decks<br/>Plugin anchor: GitHub, Telegram, mentors<br/>Plan Mode: working artifact links<br/>Machine bottleneck: sidecar choice<br/>Future Work close: bead lifecycle`"]
+  LATER ==>|"fold or short anchor"| DEST
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  class LATER focus
+  class DEST outcome

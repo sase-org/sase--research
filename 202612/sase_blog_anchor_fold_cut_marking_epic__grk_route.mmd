@@ -1,0 +1,31 @@
+---
+title: "How should a 261208 highlight be marked?"
+accTitle: "Routing a zettel highlight into a marking action"
+accDescr: "A highlight with no comment applies the agent Rec. A highlight with a comment is critiqued. Under the one-post constraint, Later becomes fold, cut, or a rare new anchor."
+config:
+  flowchart:
+    rankSpacing: 14
+    nodeSpacing: 16
+    wrappingWidth: 240
+---
+flowchart TD
+  H["`**261208 highlight**<br/>One zettel title`"]
+  Q1{{"`**Has a comment?**`"}}
+  EASY["`**Apply Rec**<br/>Anchor, fold, or cut`"]
+  Q2{{"`**Later parking?**`"}}
+  CRIT["`**Critique the note**<br/>Host, beat, or drop`"]
+  FOLD["`**Fold or cut**<br/>Stay in this post`"]
+  NEW["`**Rare new anchor**<br/>Only if it hosts folds`"]
+  H ==> Q1
+  Q1 -->|"No: agree with Rec"| EASY
+  Q1 ==>|"Yes"| Q2
+  Q2 -->|"Rec was Later"| FOLD
+  Q2 -->|"Rec was Fold or Cut"| CRIT
+  FOLD -.->|"Needs a beat"| NEW
+  CRIT -->|"Named host holds"| EASY
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  class H,CRIT focus
+  class Q1,Q2 decision
+  class EASY,FOLD,NEW outcome

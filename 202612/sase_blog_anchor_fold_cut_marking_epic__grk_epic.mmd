@@ -1,0 +1,25 @@
+---
+title: "Which marking phases can run in parallel?"
+accTitle: "Epic phase graph for anchor-fold-cut marking"
+accDescr: "The first wave runs many-abstractions and easy-notes together. After easy-notes, ten annotated phases run in parallel."
+config:
+  flowchart:
+    rankSpacing: 16
+    nodeSpacing: 18
+    wrappingWidth: 240
+---
+flowchart TD
+  subgraph WAVE1["First wave"]
+    direction LR
+    MANY["`**many-abstractions**<br/>Cut; no new section`"]
+    EASY["`**easy-notes**<br/>55 uncommented Recs`"]
+  end
+  ANN["`**10 annotated phases**<br/>Parallel xlarge workers`"]
+  EASY ==>|"hosts exist"| ANN
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  class EASY focus
+  class ANN outcome
+  class MANY muted
+  style WAVE1 fill:none,stroke:#3B78C2
