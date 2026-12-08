@@ -1,0 +1,29 @@
+---
+title: "Which bob-cli epic should the How I use SASE record use?"
+accTitle: "Epic selection for the How I use SASE zettel"
+accDescr: "Use album tracks then nested subtracks as the visible example of a SASE epic loop. Project-cancel is the closed punchline the reader cannot see. A product tour of tracks feeds the unconfidence."
+config:
+  flowchart:
+    rankSpacing: 12
+    nodeSpacing: 12
+    wrappingWidth: 260
+---
+flowchart TD
+  Q1{{"`**Can the reader see the pages?**`"}}
+  Q2{{"`**Did an epic clan land them?**`"}}
+  Q3{{"`**Is the claim the factory loop?**`"}}
+  UX["`**project-cancel**<br/>Closed, invisible punchline`"]
+  TOUR["`**Tracks as a Bob feature**<br/>Feeds the unconfidence`"]
+  WIN["`**tracks then subtracks**<br/>Visible factory output`"]
+  Q1 -->|No| UX
+  Q1 -->|Yes| Q2
+  Q2 -->|No| TOUR
+  Q2 -->|Yes| Q3
+  Q3 -.->|No, product tour| TOUR
+  Q3 ==>|Yes| WIN
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  class Q1,Q2,Q3 decision
+  class WIN outcome
+  class UX,TOUR muted
