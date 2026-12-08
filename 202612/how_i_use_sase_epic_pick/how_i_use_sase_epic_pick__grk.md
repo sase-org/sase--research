@@ -71,7 +71,7 @@ The 2026-12-06 triage highlight `^h-77736fa39e33` on `ref/chat/sase_blog_zettel_
 
 Rendered size: 768.17 × 784 px; fit scale 85.0%. Mermaid CLI 12.0.0, PDF-mirroring config.
 
-![Which bob-cli epic should the How I use SASE record use?](how_i_use_sase_bob_cli_epic__grk.png)
+![Which bob-cli epic should the How I use SASE record use?](how_i_use_sase_epic_pick__grk.png)
 
 ```mermaid
 ---
