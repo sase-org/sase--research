@@ -1,0 +1,822 @@
+[
+ {
+  "date": "2024-11-11",
+  "dow": "Mon",
+  "stories": 819,
+  "s100": 38,
+  "s300": 8,
+  "comments": 6457,
+  "top30_med": 181.0,
+  "top30_sum": 9017
+ },
+ {
+  "date": "2024-11-12",
+  "dow": "Tue",
+  "stories": 944,
+  "s100": 43,
+  "s300": 9,
+  "comments": 8164,
+  "top30_med": 216.5,
+  "top30_sum": 8595
+ },
+ {
+  "date": "2024-11-13",
+  "dow": "Wed",
+  "stories": 868,
+  "s100": 30,
+  "s300": 4,
+  "comments": 8382,
+  "top30_med": 168.5,
+  "top30_sum": 6374
+ },
+ {
+  "date": "2024-11-14",
+  "dow": "Thu",
+  "stories": 846,
+  "s100": 38,
+  "s300": 14,
+  "comments": 9097,
+  "top30_med": 290.5,
+  "top30_sum": 12827
+ },
+ {
+  "date": "2024-11-15",
+  "dow": "Fri",
+  "stories": 793,
+  "s100": 29,
+  "s300": 6,
+  "comments": 8607,
+  "top30_med": 187.0,
+  "top30_sum": 7034
+ },
+ {
+  "date": "2024-11-16",
+  "dow": "Sat",
+  "stories": 562,
+  "s100": 29,
+  "s300": 7,
+  "comments": 6493,
+  "top30_med": 191.5,
+  "top30_sum": 8041
+ },
+ {
+  "date": "2024-11-17",
+  "dow": "Sun",
+  "stories": 608,
+  "s100": 35,
+  "s300": 5,
+  "comments": 6564,
+  "top30_med": 213.5,
+  "top30_sum": 7046
+ },
+ {
+  "date": "2024-11-18",
+  "dow": "Mon",
+  "stories": 830,
+  "s100": 42,
+  "s300": 10,
+  "comments": 8664,
+  "top30_med": 271.5,
+  "top30_sum": 9889
+ },
+ {
+  "date": "2024-11-19",
+  "dow": "Tue",
+  "stories": 849,
+  "s100": 36,
+  "s300": 9,
+  "comments": 8850,
+  "top30_med": 213.0,
+  "top30_sum": 7624
+ },
+ {
+  "date": "2024-11-20",
+  "dow": "Wed",
+  "stories": 873,
+  "s100": 45,
+  "s300": 10,
+  "comments": 8444,
+  "top30_med": 223.0,
+  "top30_sum": 9081
+ },
+ {
+  "date": "2024-11-21",
+  "dow": "Thu",
+  "stories": 912,
+  "s100": 25,
+  "s300": 7,
+  "comments": 7746,
+  "top30_med": 167.0,
+  "top30_sum": 7152
+ },
+ {
+  "date": "2024-11-22",
+  "dow": "Fri",
+  "stories": 806,
+  "s100": 32,
+  "s300": 6,
+  "comments": 6108,
+  "top30_med": 158.0,
+  "top30_sum": 6695
+ },
+ {
+  "date": "2024-11-23",
+  "dow": "Sat",
+  "stories": 589,
+  "s100": 28,
+  "s300": 7,
+  "comments": 5621,
+  "top30_med": 147.5,
+  "top30_sum": 6491
+ },
+ {
+  "date": "2024-11-24",
+  "dow": "Sun",
+  "stories": 600,
+  "s100": 32,
+  "s300": 12,
+  "comments": 6254,
+  "top30_med": 217.0,
+  "top30_sum": 9050
+ },
+ {
+  "date": "2024-11-25",
+  "dow": "Mon",
+  "stories": 829,
+  "s100": 33,
+  "s300": 4,
+  "comments": 7433,
+  "top30_med": 160.0,
+  "top30_sum": 6437
+ },
+ {
+  "date": "2024-11-26",
+  "dow": "Tue",
+  "stories": 851,
+  "s100": 41,
+  "s300": 10,
+  "comments": 8488,
+  "top30_med": 229.0,
+  "top30_sum": 7649
+ },
+ {
+  "date": "2024-11-27",
+  "dow": "Wed",
+  "stories": 839,
+  "s100": 46,
+  "s300": 8,
+  "comments": 7844,
+  "top30_med": 242.0,
+  "top30_sum": 9102
+ },
+ {
+  "date": "2024-11-28",
+  "dow": "Thu",
+  "stories": 676,
+  "s100": 28,
+  "s300": 6,
+  "comments": 6784,
+  "top30_med": 223.0,
+  "top30_sum": 8257
+ },
+ {
+  "date": "2024-11-29",
+  "dow": "Fri",
+  "stories": 640,
+  "s100": 34,
+  "s300": 10,
+  "comments": 7304,
+  "top30_med": 204.0,
+  "top30_sum": 7897
+ },
+ {
+  "date": "2024-11-30",
+  "dow": "Sat",
+  "stories": 580,
+  "s100": 21,
+  "s300": 5,
+  "comments": 5525,
+  "top30_med": 125.5,
+  "top30_sum": 5534
+ },
+ {
+  "date": "2024-12-01",
+  "dow": "Sun",
+  "stories": 558,
+  "s100": 32,
+  "s300": 6,
+  "comments": 5747,
+  "top30_med": 179.0,
+  "top30_sum": 8229
+ },
+ {
+  "date": "2024-12-02",
+  "dow": "Mon",
+  "stories": 773,
+  "s100": 31,
+  "s300": 8,
+  "comments": 7974,
+  "top30_med": 179.5,
+  "top30_sum": 7527
+ },
+ {
+  "date": "2024-12-03",
+  "dow": "Tue",
+  "stories": 935,
+  "s100": 49,
+  "s300": 10,
+  "comments": 9537,
+  "top30_med": 260.0,
+  "top30_sum": 11676
+ },
+ {
+  "date": "2024-12-04",
+  "dow": "Wed",
+  "stories": 914,
+  "s100": 30,
+  "s300": 7,
+  "comments": 8345,
+  "top30_med": 177.0,
+  "top30_sum": 7548
+ },
+ {
+  "date": "2024-12-05",
+  "dow": "Thu",
+  "stories": 826,
+  "s100": 33,
+  "s300": 10,
+  "comments": 9521,
+  "top30_med": 196.5,
+  "top30_sum": 7838
+ },
+ {
+  "date": "2024-12-06",
+  "dow": "Fri",
+  "stories": 789,
+  "s100": 37,
+  "s300": 10,
+  "comments": 9262,
+  "top30_med": 268.0,
+  "top30_sum": 10676
+ },
+ {
+  "date": "2024-12-07",
+  "dow": "Sat",
+  "stories": 587,
+  "s100": 27,
+  "s300": 4,
+  "comments": 6610,
+  "top30_med": 191.0,
+  "top30_sum": 6307
+ },
+ {
+  "date": "2024-12-08",
+  "dow": "Sun",
+  "stories": 553,
+  "s100": 37,
+  "s300": 7,
+  "comments": 6928,
+  "top30_med": 193.0,
+  "top30_sum": 7174
+ },
+ {
+  "date": "2024-12-09",
+  "dow": "Mon",
+  "stories": 900,
+  "s100": 30,
+  "s300": 11,
+  "comments": 8595,
+  "top30_med": 210.5,
+  "top30_sum": 11128
+ },
+ {
+  "date": "2024-12-10",
+  "dow": "Tue",
+  "stories": 894,
+  "s100": 38,
+  "s300": 14,
+  "comments": 9160,
+  "top30_med": 276.5,
+  "top30_sum": 9482
+ },
+ {
+  "date": "2024-12-11",
+  "dow": "Wed",
+  "stories": 914,
+  "s100": 34,
+  "s300": 9,
+  "comments": 9607,
+  "top30_med": 223.5,
+  "top30_sum": 9044
+ },
+ {
+  "date": "2024-12-12",
+  "dow": "Thu",
+  "stories": 941,
+  "s100": 36,
+  "s300": 11,
+  "comments": 7858,
+  "top30_med": 252.5,
+  "top30_sum": 10444
+ },
+ {
+  "date": "2024-12-13",
+  "dow": "Fri",
+  "stories": 824,
+  "s100": 32,
+  "s300": 10,
+  "comments": 6943,
+  "top30_med": 221.5,
+  "top30_sum": 8436
+ },
+ {
+  "date": "2024-12-14",
+  "dow": "Sat",
+  "stories": 657,
+  "s100": 29,
+  "s300": 7,
+  "comments": 5275,
+  "top30_med": 181.5,
+  "top30_sum": 7227
+ },
+ {
+  "date": "2024-12-15",
+  "dow": "Sun",
+  "stories": 548,
+  "s100": 25,
+  "s300": 6,
+  "comments": 5213,
+  "top30_med": 195.5,
+  "top30_sum": 7405
+ },
+ {
+  "date": "2024-12-16",
+  "dow": "Mon",
+  "stories": 878,
+  "s100": 41,
+  "s300": 12,
+  "comments": 8750,
+  "top30_med": 229.5,
+  "top30_sum": 9405
+ },
+ {
+  "date": "2024-12-17",
+  "dow": "Tue",
+  "stories": 864,
+  "s100": 36,
+  "s300": 7,
+  "comments": 7728,
+  "top30_med": 195.5,
+  "top30_sum": 10538
+ },
+ {
+  "date": "2024-12-18",
+  "dow": "Wed",
+  "stories": 901,
+  "s100": 43,
+  "s300": 11,
+  "comments": 8336,
+  "top30_med": 246.5,
+  "top30_sum": 9089
+ },
+ {
+  "date": "2024-12-19",
+  "dow": "Thu",
+  "stories": 842,
+  "s100": 29,
+  "s300": 11,
+  "comments": 7940,
+  "top30_med": 212.5,
+  "top30_sum": 8257
+ },
+ {
+  "date": "2024-12-20",
+  "dow": "Fri",
+  "stories": 728,
+  "s100": 23,
+  "s300": 6,
+  "comments": 7515,
+  "top30_med": 143.5,
+  "top30_sum": 7829
+ },
+ {
+  "date": "2024-12-21",
+  "dow": "Sat",
+  "stories": 526,
+  "s100": 24,
+  "s300": 4,
+  "comments": 5483,
+  "top30_med": 147.5,
+  "top30_sum": 5390
+ },
+ {
+  "date": "2024-12-22",
+  "dow": "Sun",
+  "stories": 600,
+  "s100": 31,
+  "s300": 10,
+  "comments": 6166,
+  "top30_med": 211.5,
+  "top30_sum": 9810
+ },
+ {
+  "date": "2024-12-23",
+  "dow": "Mon",
+  "stories": 736,
+  "s100": 43,
+  "s300": 11,
+  "comments": 6661,
+  "top30_med": 255.0,
+  "top30_sum": 8718
+ },
+ {
+  "date": "2024-12-24",
+  "dow": "Tue",
+  "stories": 578,
+  "s100": 23,
+  "s300": 7,
+  "comments": 5973,
+  "top30_med": 151.5,
+  "top30_sum": 7546
+ },
+ {
+  "date": "2024-12-25",
+  "dow": "Wed",
+  "stories": 480,
+  "s100": 25,
+  "s300": 10,
+  "comments": 5274,
+  "top30_med": 237.0,
+  "top30_sum": 7562
+ },
+ {
+  "date": "2024-12-26",
+  "dow": "Thu",
+  "stories": 625,
+  "s100": 32,
+  "s300": 5,
+  "comments": 5377,
+  "top30_med": 187.0,
+  "top30_sum": 8527
+ },
+ {
+  "date": "2024-12-27",
+  "dow": "Fri",
+  "stories": 674,
+  "s100": 38,
+  "s300": 10,
+  "comments": 7016,
+  "top30_med": 262.5,
+  "top30_sum": 9118
+ },
+ {
+  "date": "2024-12-28",
+  "dow": "Sat",
+  "stories": 540,
+  "s100": 35,
+  "s300": 12,
+  "comments": 7761,
+  "top30_med": 246.5,
+  "top30_sum": 9980
+ },
+ {
+  "date": "2024-12-29",
+  "dow": "Sun",
+  "stories": 562,
+  "s100": 34,
+  "s300": 6,
+  "comments": 7794,
+  "top30_med": 220.5,
+  "top30_sum": 7865
+ },
+ {
+  "date": "2024-12-30",
+  "dow": "Mon",
+  "stories": 742,
+  "s100": 46,
+  "s300": 14,
+  "comments": 8511,
+  "top30_med": 259.5,
+  "top30_sum": 9878
+ },
+ {
+  "date": "2024-12-31",
+  "dow": "Tue",
+  "stories": 630,
+  "s100": 31,
+  "s300": 12,
+  "comments": 6398,
+  "top30_med": 258.0,
+  "top30_sum": 10260
+ },
+ {
+  "date": "2025-01-01",
+  "dow": "Wed",
+  "stories": 601,
+  "s100": 32,
+  "s300": 8,
+  "comments": 6558,
+  "top30_med": 171.5,
+  "top30_sum": 8357
+ },
+ {
+  "date": "2025-01-02",
+  "dow": "Thu",
+  "stories": 772,
+  "s100": 36,
+  "s300": 12,
+  "comments": 9169,
+  "top30_med": 242.5,
+  "top30_sum": 10100
+ },
+ {
+  "date": "2025-01-03",
+  "dow": "Fri",
+  "stories": 756,
+  "s100": 35,
+  "s300": 7,
+  "comments": 8002,
+  "top30_med": 239.5,
+  "top30_sum": 7932
+ },
+ {
+  "date": "2025-01-04",
+  "dow": "Sat",
+  "stories": 625,
+  "s100": 23,
+  "s300": 6,
+  "comments": 5865,
+  "top30_med": 157.0,
+  "top30_sum": 6507
+ },
+ {
+  "date": "2025-01-05",
+  "dow": "Sun",
+  "stories": 672,
+  "s100": 42,
+  "s300": 13,
+  "comments": 6728,
+  "top30_med": 242.0,
+  "top30_sum": 8852
+ },
+ {
+  "date": "2025-01-06",
+  "dow": "Mon",
+  "stories": 829,
+  "s100": 39,
+  "s300": 15,
+  "comments": 9757,
+  "top30_med": 301.0,
+  "top30_sum": 13477
+ },
+ {
+  "date": "2025-01-07",
+  "dow": "Tue",
+  "stories": 868,
+  "s100": 35,
+  "s300": 10,
+  "comments": 9750,
+  "top30_med": 262.0,
+  "top30_sum": 9421
+ },
+ {
+  "date": "2025-01-08",
+  "dow": "Wed",
+  "stories": 858,
+  "s100": 27,
+  "s300": 12,
+  "comments": 8763,
+  "top30_med": 245.0,
+  "top30_sum": 10532
+ },
+ {
+  "date": "2025-01-09",
+  "dow": "Thu",
+  "stories": 883,
+  "s100": 43,
+  "s300": 9,
+  "comments": 8934,
+  "top30_med": 209.0,
+  "top30_sum": 9465
+ },
+ {
+  "date": "2025-01-10",
+  "dow": "Fri",
+  "stories": 801,
+  "s100": 43,
+  "s300": 5,
+  "comments": 8956,
+  "top30_med": 208.0,
+  "top30_sum": 9396
+ },
+ {
+  "date": "2025-01-11",
+  "dow": "Sat",
+  "stories": 579,
+  "s100": 23,
+  "s300": 9,
+  "comments": 6729,
+  "top30_med": 175.5,
+  "top30_sum": 6770
+ },
+ {
+  "date": "2025-01-12",
+  "dow": "Sun",
+  "stories": 671,
+  "s100": 47,
+  "s300": 13,
+  "comments": 7545,
+  "top30_med": 279.5,
+  "top30_sum": 9559
+ },
+ {
+  "date": "2025-01-13",
+  "dow": "Mon",
+  "stories": 981,
+  "s100": 44,
+  "s300": 13,
+  "comments": 11665,
+  "top30_med": 237.0,
+  "top30_sum": 9482
+ },
+ {
+  "date": "2025-01-14",
+  "dow": "Tue",
+  "stories": 927,
+  "s100": 45,
+  "s300": 13,
+  "comments": 11833,
+  "top30_med": 273.0,
+  "top30_sum": 10705
+ },
+ {
+  "date": "2025-01-15",
+  "dow": "Wed",
+  "stories": 941,
+  "s100": 36,
+  "s300": 12,
+  "comments": 12078,
+  "top30_med": 246.5,
+  "top30_sum": 9210
+ },
+ {
+  "date": "2025-01-16",
+  "dow": "Thu",
+  "stories": 913,
+  "s100": 45,
+  "s300": 13,
+  "comments": 11057,
+  "top30_med": 248.0,
+  "top30_sum": 12192
+ },
+ {
+  "date": "2025-01-17",
+  "dow": "Fri",
+  "stories": 874,
+  "s100": 31,
+  "s300": 5,
+  "comments": 9743,
+  "top30_med": 186.0,
+  "top30_sum": 8085
+ },
+ {
+  "date": "2025-01-18",
+  "dow": "Sat",
+  "stories": 616,
+  "s100": 30,
+  "s300": 8,
+  "comments": 6587,
+  "top30_med": 180.0,
+  "top30_sum": 8146
+ },
+ {
+  "date": "2025-01-19",
+  "dow": "Sun",
+  "stories": 652,
+  "s100": 32,
+  "s300": 8,
+  "comments": 9733,
+  "top30_med": 219.5,
+  "top30_sum": 8326
+ },
+ {
+  "date": "2025-01-20",
+  "dow": "Mon",
+  "stories": 846,
+  "s100": 30,
+  "s300": 9,
+  "comments": 9602,
+  "top30_med": 209.5,
+  "top30_sum": 10085
+ },
+ {
+  "date": "2025-01-21",
+  "dow": "Tue",
+  "stories": 928,
+  "s100": 36,
+  "s300": 13,
+  "comments": 10040,
+  "top30_med": 267.5,
+  "top30_sum": 12292
+ },
+ {
+  "date": "2025-01-22",
+  "dow": "Wed",
+  "stories": 934,
+  "s100": 43,
+  "s300": 17,
+  "comments": 9539,
+  "top30_med": 317.0,
+  "top30_sum": 13336
+ },
+ {
+  "date": "2025-01-23",
+  "dow": "Thu",
+  "stories": 919,
+  "s100": 34,
+  "s300": 11,
+  "comments": 7778,
+  "top30_med": 239.0,
+  "top30_sum": 10093
+ },
+ {
+  "date": "2025-01-24",
+  "dow": "Fri",
+  "stories": 866,
+  "s100": 36,
+  "s300": 6,
+  "comments": 7246,
+  "top30_med": 227.5,
+  "top30_sum": 7405
+ },
+ {
+  "date": "2025-01-25",
+  "dow": "Sat",
+  "stories": 603,
+  "s100": 33,
+  "s300": 9,
+  "comments": 6903,
+  "top30_med": 205.5,
+  "top30_sum": 9320
+ },
+ {
+  "date": "2025-01-26",
+  "dow": "Sun",
+  "stories": 612,
+  "s100": 47,
+  "s300": 14,
+  "comments": 8471,
+  "top30_med": 282.5,
+  "top30_sum": 10175
+ },
+ {
+  "date": "2025-01-27",
+  "dow": "Mon",
+  "stories": 854,
+  "s100": 31,
+  "s300": 12,
+  "comments": 9415,
+  "top30_med": 266.5,
+  "top30_sum": 13434
+ },
+ {
+  "date": "2025-01-28",
+  "dow": "Tue",
+  "stories": 976,
+  "s100": 44,
+  "s300": 13,
+  "comments": 10878,
+  "top30_med": 265.0,
+  "top30_sum": 11007
+ },
+ {
+  "date": "2025-01-29",
+  "dow": "Wed",
+  "stories": 927,
+  "s100": 50,
+  "s300": 17,
+  "comments": 11437,
+  "top30_med": 319.0,
+  "top30_sum": 12831
+ },
+ {
+  "date": "2025-01-30",
+  "dow": "Thu",
+  "stories": 919,
+  "s100": 31,
+  "s300": 9,
+  "comments": 7658,
+  "top30_med": 191.5,
+  "top30_sum": 9407
+ },
+ {
+  "date": "2025-01-31",
+  "dow": "Fri",
+  "stories": 899,
+  "s100": 52,
+  "s300": 10,
+  "comments": 9118,
+  "top30_med": 220.0,
+  "top30_sum": 9174
+ }
+]
