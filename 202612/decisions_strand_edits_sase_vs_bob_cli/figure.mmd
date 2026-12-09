@@ -1,0 +1,28 @@
+---
+title: "Can an agent edit an accepted decision record?"
+accTitle: "Decision-record edit routing, identical in sase and bob-cli"
+accDescr: "An unauthorized change becomes a memory task bead. An authorized change may only add a supersession mark in place; anything else is a new record. An in-place body edit breaks the rule, but no check detects it."
+config:
+  flowchart:
+    rankSpacing: 18
+    nodeSpacing: 10
+    wrappingWidth: 260
+---
+flowchart TD
+  Q1{{"`**Is the edit authorized?**`"}}
+  Q2{{"`**Only a supersession mark?**`"}}
+  BEAD["`**File a memory task bead**<br/>leave the note alone`"]
+  MARK["`**Edit in place**<br/>status + superseded_by<br/>+ back-link`"]
+  NEW["`**Write a new record**<br/>then mark the old one`"]
+  GAP["`**Nothing detects it**<br/>no check compares bodies`"]
+  Q1 -->|"No"| BEAD
+  Q1 -->|"Yes: user prompt, plan<br/>memory decision, or bead"| Q2
+  Q2 -->|"Yes"| MARK
+  Q2 -->|"No"| NEW
+  Q2 -.->|"rule broken: body<br/>rewritten in place"| GAP
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef risk fill:#FDECEC,stroke:#C0392B,stroke-width:1.5px,color:#5F1414
+  class Q1,Q2 decision
+  class BEAD,MARK,NEW outcome
+  class GAP risk
