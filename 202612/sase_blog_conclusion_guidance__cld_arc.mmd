@@ -1,0 +1,41 @@
+---
+title: "The Conclusion in order, and what each beat points back to"
+accTitle: "Recommended Conclusion arc"
+accDescr: "Three anchor beats in order: Tree Shaker, SWEs Only Build Factories Now with two folds, and Out of Tokens. Dashed lines show what each beat calls back to or defers to: the intro's pride paragraph, the Not Ready section, and Future Work."
+config:
+  flowchart:
+    rankSpacing: 22
+    nodeSpacing: 10
+    wrappingWidth: 260
+---
+flowchart TD
+  INTRO["`**Intro**<br/>pride paragraph + stats`"]
+  subgraph CLOSE["Conclusion (about 400–550 words)"]
+    direction TB
+    B1["`**Beat 1 · Tree Shaker**<br/>what this post was`"]
+    subgraph BEAT2["Beat 2 · the thesis"]
+      direction TB
+      B2["`**SWEs Only Build Factories**<br/>the one job left`"]
+      F1["`**Monorepo fold**<br/>the cost of the factory`"]
+      F2["`**Recursive fold**<br/>hinge to the ask`"]
+      B2 --> F1 --> F2
+    end
+    B3["`**Beat 3 · Out of Tokens**<br/>one ask, then the last line`"]
+    B1 ==> BEAT2
+    BEAT2 --> B3
+  end
+  NR["`**§4 Not Ready**<br/>owns readiness`"]
+  FW["`**§5 Future Work**<br/>owns the wish list`"]
+  B1 -.->|"leaves readiness to"| NR
+  F1 -.->|"points back to stats"| INTRO
+  B2 -.->|"pays off"| INTRO
+  B3 -.->|"last line echoes"| INTRO
+  B3 -.->|"does not re-list"| FW
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  class B1,B2,B3 focus
+  class F1,F2 outcome
+  class INTRO,NR,FW muted
+  style CLOSE fill:none,stroke:#3B78C2
+  style BEAT2 fill:none,stroke:#2E7D4F
