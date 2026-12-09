@@ -1,0 +1,33 @@
+---
+title: "Why did no report re-test dictation?"
+accTitle: "How the dictation prescription locked itself in"
+accDescr: "One June dictation success became a July rule. Each later report read the prior reports and the vault, prescribed dictation again, and when the plan stalled it blamed the note container rather than dictation. The prescriptions were also written into vault task titles and the album schema, which the next agents read as Bryan's own convention."
+config:
+  layout: dagre
+  flowchart:
+    rankSpacing: 28
+    nodeSpacing: 22
+    wrappingWidth: 260
+---
+flowchart TD
+  SRC["`**June brain-dump**<br/>the one dictated task that finished`"]
+  RULE["`**July report**<br/>n = 1 becomes 'non-negotiable'`"]
+  NEXT["`**Next research agent**<br/>reads prior reports and vault`"]
+  PLAN["`**Prescribes dictation again**<br/>new container, same verb`"]
+  STALL["`**Plan stalls or is cancelled**<br/>Aug, Oct to Nov`"]
+  BLAME["`**Blames the container**<br/>one file, then per-card drafts`"]
+  VAULT["`**Vault absorbs the verb**<br/>task titles, album schema`"]
+  SRC -->|cited as proof| RULE
+  RULE ==>|inherited| NEXT
+  NEXT --> PLAN
+  PLAN --> STALL
+  STALL -->|diagnosis| BLAME
+  BLAME -->|keeps dictation| NEXT
+  PLAN -->|written into| VAULT
+  VAULT -->|read as your rule| NEXT
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef risk fill:#FDECEC,stroke:#C0392B,stroke-width:1.5px,color:#5F1414
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  class SRC outcome
+  class RULE,STALL,BLAME risk
+  class NEXT,PLAN,VAULT focus
