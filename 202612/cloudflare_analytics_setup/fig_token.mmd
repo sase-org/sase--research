@@ -1,0 +1,26 @@
+---
+title: "Automatic setup is live. Should you also paste the token?"
+accTitle: "Token decision"
+accDescr: "Automatic injection is already live. If you do not need the tag in source, keep the token empty. If you do, switch the site to manual mode first, then paste the token. Pasting without switching loads two beacons."
+config:
+  flowchart:
+    rankSpacing: 18
+    nodeSpacing: 12
+    wrappingWidth: 260
+---
+flowchart TD
+  Q1{{"`**Need the tag in source?**`"}}
+  KEEP["`**Keep token empty**<br/>No repo change`"]
+  SWITCH["`**Switch mode first**<br/>Manual snippet`"]
+  PASTE["`**Paste token**<br/>Push to master`"]
+  DOUBLE["`**Two beacons**<br/>Mode not switched`"]
+  Q1 ==>|"No (recommended)"| KEEP
+  Q1 -->|"Yes"| SWITCH
+  SWITCH --> PASTE
+  Q1 -.->|"Paste only"| DOUBLE
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef risk fill:#FDECEC,stroke:#C0392B,stroke-width:1.5px,color:#5F1414
+  class Q1 decision
+  class KEEP,SWITCH,PASTE outcome
+  class DOUBLE risk

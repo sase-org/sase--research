@@ -1,0 +1,32 @@
+---
+title: "Which sase.sh readers does Cloudflare count?"
+accTitle: "Which readers Cloudflare Web Analytics counts"
+accDescr: "A reader opens an HTML page. EU readers are dropped while the EU-excluding default is on. Readers with ad blockers are dropped. Everyone else is counted in the dashboard."
+config:
+  flowchart:
+    rankSpacing: 18
+    nodeSpacing: 18
+    wrappingWidth: 260
+---
+flowchart TD
+  OPEN["`**Reader opens a page**<br/>sase.sh served by the Worker`"]
+  Q1{{"`**EU reader, EU excluded?**`"}}
+  INJECT["`**Edge adds the beacon**<br/>Cloudflare edits the HTML`"]
+  Q2{{"`**Ad blocker on?**`"}}
+  COUNT["`**Counted**<br/>POST to /cdn-cgi/rum`"]
+  LOST1["`**Invisible**<br/>Step 2 fixes this leak`"]
+  LOST2["`**Invisible**<br/>No fix: read counts as a floor`"]
+  OPEN --> Q1
+  Q1 -->|"No"| INJECT
+  Q1 -.->|"Yes (today's default)"| LOST1
+  INJECT --> Q2
+  Q2 ==>|"No"| COUNT
+  Q2 -.->|"Yes"| LOST2
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef risk fill:#FDECEC,stroke:#C0392B,stroke-width:1.5px,color:#5F1414
+  class OPEN,INJECT focus
+  class Q1,Q2 decision
+  class COUNT outcome
+  class LOST1,LOST2 risk
