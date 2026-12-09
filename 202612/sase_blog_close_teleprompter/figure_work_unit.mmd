@@ -1,0 +1,28 @@
+---
+title: "How should the close-section cleanup ship?"
+accTitle: "Work-unit choice for the close teleprompter"
+accDescr: "Five related records share one sitting, so they share one work unit. Literal xlarge size nests planning gates. Medium size with the xlarge model, or a tale, implements the five guidance bullets directly."
+config:
+  flowchart:
+    rankSpacing: 14
+    nodeSpacing: 14
+    wrappingWidth: 240
+---
+flowchart TD
+  Q1{{"`**Same sitting?**`"}}
+  Q2{{"`**Literal size xlarge?**`"}}
+  SPLIT["`**Five serial phases**<br/>overkill for five notes`"]
+  NEST["`**Nested epic per phase**<br/>misses the dictation sitting`"]
+  TALE["`**One tale, size medium**<br/>model @xlarge`"]
+  EPIC["`**One or two medium phases**<br/>model @xlarge`"]
+  Q1 -->|"No"| SPLIT
+  Q1 ==>|"Yes: five close records"| Q2
+  Q2 -.->|"Yes"| NEST
+  Q2 ==>|"No: @xlarge means the model"| TALE
+  TALE -->|"if a reviewer gate is wanted"| EPIC
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef risk fill:#FDECEC,stroke:#C0392B,stroke-width:1.5px,color:#5F1414
+  class Q1,Q2 decision
+  class TALE,EPIC,SPLIT outcome
+  class NEST risk

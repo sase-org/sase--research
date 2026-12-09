@@ -1,0 +1,32 @@
+---
+title: "What should the Conclusion actually do?"
+accTitle: "Three-beat Conclusion sitting"
+accDescr: "Not-ready and Future Work already ran. Beat 1 lands the factory thesis and weaves two folds. Beat 2 is the tree-shaker aftertaste. Beat 3 is one GitHub ask."
+config:
+  flowchart:
+    rankSpacing: 16
+    nodeSpacing: 16
+    wrappingWidth: 220
+---
+flowchart TD
+  PRIOR["`**Not-ready and Future Work**<br/>already spent those beats`"]
+  subgraph BEAT1["Beat 1 · landing"]
+    direction TB
+    THESIS["`**Factory thesis**<br/>150–250 words`"]
+    MONO["`**Monorepo fold**<br/>2–3 proof sentences`"]
+    NEXT["`**Next-factory fold**<br/>one aphorism`"]
+    MONO -->|"weaves into"| THESIS
+    NEXT -->|"weaves into"| THESIS
+  end
+  TONE["`**Beat 2 · Tree-shaker tone**<br/>80–150 words`"]
+  ASK["`**Beat 3 · One GitHub ask**<br/>60–120 words`"]
+  PRIOR --> THESIS
+  THESIS ==> TONE
+  TONE ==> ASK
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  class PRIOR,MONO,NEXT focus
+  class THESIS,TONE outcome
+  class ASK decision
+  style BEAT1 fill:none,stroke:#3B78C2
