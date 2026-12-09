@@ -1,0 +1,26 @@
+---
+title: "Why does bob-cli's record count compound?"
+accTitle: "The bob-cli decision-record loop"
+accDescr: "A plan that changes a Bob behavior rule offers a decision_record toggle; an accepted toggle mints an immutable record; when the rule changes again a successor record is written; both grow the roster, which planners then cite."
+config:
+  flowchart:
+    rankSpacing: 26
+    nodeSpacing: 18
+    wrappingWidth: 260
+---
+flowchart TD
+  PLAN["`**Plan changes a Bob rule**<br/>a key, a capture syntax, a sync`"]
+  REC["`**New record minted**<br/>immutable once accepted`"]
+  SUCC["`**Successor record written**<br/>64 of 116 supersede another`"]
+  ROSTER["`**Roster grows**<br/>116 records today`"]
+  PLAN ==>|"offers a decision_record toggle<br/>(Bryan accepts ~half)"| REC
+  REC -->|"rule changes again"| SUCC
+  REC -->|"adds to"| ROSTER
+  SUCC -->|"adds to"| ROSTER
+  ROSTER -.->|"likely: planners cite<br/>it and copy its grain"| PLAN
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  class PLAN focus
+  class REC,ROSTER outcome
+  class SUCC decision
