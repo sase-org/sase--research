@@ -1,0 +1,37 @@
+---
+title: "Which layer does this mechanism belong to?"
+accTitle: "Layer assignment procedure"
+accDescr: "Five tests fire in order and stop at the first hit: plant, domain, factory harness, agent harness, then foundation model."
+config:
+  layout: dagre
+  flowchart:
+    rankSpacing: 8
+    nodeSpacing: 8
+    wrappingWidth: 140
+---
+flowchart TD
+  RP{{"`**Plant resource?**`"}}
+  C3{{"`**Domain-specific?**`"}}
+  C2{{"`**Cross-run?**`"}}
+  C1{{"`**One run only?**`"}}
+  RM{{"`**Model error?**`"}}
+  PLANT["`**Plant**`"]
+  DOM["`**Domain**`"]
+  FAC["`**Factory harness**`"]
+  AH["`**Agent harness**`"]
+  MOD["`**Foundation model**`"]
+  RP -->|Yes| PLANT
+  RP -->|No| C3
+  C3 -->|Yes| DOM
+  C3 -->|No| C2
+  C2 -->|Yes| FAC
+  C2 -->|No| C1
+  C1 -->|Yes| AH
+  C1 -->|No| RM
+  RM -->|Yes| MOD
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  class RP,C3,C2,C1,RM decision
+  class PLANT,DOM,AH,MOD outcome
+  class FAC focus
