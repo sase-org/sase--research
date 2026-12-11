@@ -1,0 +1,29 @@
+---
+title: "Where should Recursive SASE Improvement live?"
+accTitle: "Placement of Recursive SASE Improvement"
+accDescr: "A purpose claim is defined with the master factory in the introduction, callback as the conclusion kicker, and kept out of What is SASE."
+config:
+  flowchart:
+    rankSpacing: 14
+    nodeSpacing: 16
+    wrappingWidth: 260
+---
+flowchart TD
+  Q1{{"`**Is this a purpose claim?**`"}}
+  Q2{{"`**Does the intro define the master factory?**`"}}
+  SPLIT["`**Split the claim**<br/>Define, then callback`"]
+  INTRO["`**Introduction**<br/>One sentence in the ideal`"]
+  CLOSE["`**Conclusion beat 1**<br/>Last-sentence kicker`"]
+  WHAT["`**What is SASE?**<br/>Stay out`"]
+  Q1 -->|Yes| Q2
+  Q1 -->|No| WHAT
+  Q2 -->|Yes| SPLIT
+  Q2 -->|No| CLOSE
+  SPLIT ==> INTRO
+  SPLIT ==> CLOSE
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef risk fill:#FDECEC,stroke:#C0392B,stroke-width:1.5px,color:#5F1414
+  class Q1,Q2 decision
+  class SPLIT,INTRO,CLOSE outcome
+  class WHAT risk
