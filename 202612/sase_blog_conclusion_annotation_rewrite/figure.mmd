@@ -1,0 +1,28 @@
+---
+title: "How do the annotations rewrite the Conclusion?"
+accTitle: "Annotation pass on the master-factory Conclusion"
+accDescr: "The annotated Conclusion runs from the factory thesis through Scion, the next-SASE bootstrap, plugins, jelly, and a pride-plus-ask close."
+config:
+  flowchart:
+    rankSpacing: 12
+    nodeSpacing: 16
+    wrappingWidth: 260
+---
+flowchart TD
+  THESIS["`**ONLY job left**<br/>Year-later depressing claim`"]
+  SCOPE["`**Scope of only**<br/>SWE-exclusive work; review drifts`"]
+  SCION["`**Tools still need us**<br/>Scion as existence proof`"]
+  RSI["`**Next SASE**<br/>Bootstrap plus RSI joke`"]
+  PLUG["`**Plugins remain**<br/>Product Engineer for now`"]
+  JELLY["`**Tree shaker**<br/>Attempt at making jelly`"]
+  ASK["`**One of the last**<br/>Pride, then GitHub ask`"]
+  THESIS ==> SCOPE
+  SCOPE --> SCION
+  SCION --> RSI
+  RSI --> PLUG
+  PLUG --> JELLY
+  JELLY --> ASK
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  class THESIS,SCOPE,SCION,RSI,PLUG,JELLY focus
+  class ASK outcome
