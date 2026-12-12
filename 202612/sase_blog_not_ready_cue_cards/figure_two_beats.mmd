@@ -1,0 +1,26 @@
+---
+title: "How do the six not-ready zettels sit in the section?"
+accTitle: "Not-ready section as two beats with four folds"
+accDescr: "SASE is Too Complex is beat 1 and carries Breadth and Depth plus Delete Stuff. AI Slop is beat 2 and carries Fighting Slop plus Mentors."
+config:
+  flowchart:
+    rankSpacing: 10
+    nodeSpacing: 10
+    wrappingWidth: 200
+---
+flowchart TB
+  COMPLEX["`**SASE is Too Complex**<br/>Beat 1 anchor`"]
+  BREADTH["`**Breadth and Depth**<br/>Cause of surface area`"]
+  DELETE["`**Delete Stuff**<br/>Delete before building`"]
+  SLOP["`**AI Slop**<br/>Beat 2 anchor`"]
+  FIGHT["`**Fighting Slop**<br/>One catch per tool`"]
+  MENTORS["`**Mentors**<br/>Unused-feature warning`"]
+  COMPLEX -->|"1-2 sentences"| BREADTH
+  COMPLEX -->|"2-3 sentences"| DELETE
+  COMPLEX ==>|"then the exhibits"| SLOP
+  SLOP -->|"3-5 sentences"| FIGHT
+  SLOP -->|"2-3 sentences"| MENTORS
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  class COMPLEX,SLOP focus
+  class BREADTH,DELETE,FIGHT,MENTORS outcome

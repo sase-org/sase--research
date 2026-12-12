@@ -1,0 +1,29 @@
+---
+title: "How does a cue card replace the lab notes?"
+accTitle: "Append a cue card then hide older notes"
+accDescr: "Absorb author notes into a new dated bullet via bob records update, hide every older root with the hide tag, then sync the album so the not-ready track shows six cue cards."
+config:
+  flowchart:
+    rankSpacing: 14
+    nodeSpacing: 16
+    wrappingWidth: 240
+---
+flowchart TD
+  Q{{"`**Author notes absorbed?**`"}}
+  ABSORB["`**Fold them into the cue**<br/>Categories, bead triage, Fable skip`"]
+  APPEND["`**Append one dated bullet**<br/>bob records update -n`"]
+  HIDE["`**Tag older roots**<br/>exact lowercase #hide`"]
+  SYNC["`**bob albums sync**<br/>regenerates the track`"]
+  TRACK["`**not_ready track**<br/>six visible cue cards`"]
+  Q -->|No| ABSORB
+  ABSORB --> APPEND
+  Q -->|Yes| APPEND
+  APPEND ==> HIDE
+  HIDE --> SYNC
+  SYNC --> TRACK
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  class Q decision
+  class ABSORB,APPEND,HIDE,SYNC focus
+  class TRACK outcome
