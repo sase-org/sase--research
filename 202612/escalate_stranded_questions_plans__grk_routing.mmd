@@ -1,0 +1,37 @@
+---
+title: "Who acts after an agent wants a human?"
+accTitle: "Human-attention floor routing"
+accDescr: "Each human-attention action has a size floor. Below the floor, SASE pipes a same-workspace successor at that alias. At the floor, or when a pipe cannot run, the human sees the question, plan, or stranded bead."
+config:
+  flowchart:
+    rankSpacing: 14
+    nodeSpacing: 12
+    wrappingWidth: 240
+---
+flowchart TD
+  ACT["`**Agent reaches for a human**`"]
+  KIND{{"`**Which action?**`"}}
+  Q["`**Question**<br/>floor @xlarge`"]
+  P["`**Plan propose**<br/>tale @large, epic @xlarge`"]
+  S["`**Would-be strand**<br/>floor @xlarge`"]
+  MEET{{"`**Current rung meets floor?**`"}}
+  CAN{{"`**Pipe has room and a target?**`"}}
+  PIPE["`**Auto-pipe successor**<br/>Same workspace`"]
+  HUMAN["`**Human sees it**<br/>Question, plan, or stranded bead`"]
+  ACT --> KIND
+  KIND -->|Ask| Q
+  KIND -->|Propose| P
+  KIND -->|Keep or unclosed| S
+  Q --> MEET
+  P --> MEET
+  S --> MEET
+  MEET -->|Yes| HUMAN
+  MEET -->|No| CAN
+  CAN -->|Yes| PIPE
+  CAN -->|No| HUMAN
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  class ACT,Q,P,S,PIPE focus
+  class KIND,MEET,CAN decision
+  class HUMAN outcome
