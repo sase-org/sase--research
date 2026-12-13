@@ -1,0 +1,26 @@
+---
+title: "When does +bob +sase launch two agents?"
+accTitle: "Project-tag cluster recognition"
+accDescr: "Two or more resolved plus-tags fan out only when they form a contiguous header cluster outside alternation bodies. Any other pair in the same launch unit still errors. A single tag stays one agent."
+config:
+  flowchart:
+    rankSpacing: 16
+    nodeSpacing: 16
+    wrappingWidth: 260
+---
+flowchart TD
+  Q1{{"`**Two-plus resolved +tags?**`"}}
+  Q2{{"`**Contiguous header cluster?**`"}}
+  ONE["`**One agent**<br/>Keep the one-target rule`"]
+  FAN["`**Fan out**<br/>Desugar to one %{ } axis`"]
+  ERR["`**Launch error**<br/>Only one target per unit`"]
+  Q1 -->|No| ONE
+  Q1 -->|Yes| Q2
+  Q2 -->|Yes| FAN
+  Q2 -->|No| ERR
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef risk fill:#FDECEC,stroke:#C0392B,stroke-width:1.5px,color:#5F1414
+  class Q1,Q2 decision
+  class ONE,FAN outcome
+  class ERR risk

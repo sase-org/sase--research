@@ -1,0 +1,39 @@
+---
+title: "Does accepting a project replace the cluster or add to it?"
+accTitle: "Replace versus add project completion"
+accDescr: "Ctrl+F still replaces the segment workspace target, matching today. The composer g-prefix action g+ inserts the selected tag beside the earliest target so the header cluster grows."
+config:
+  flowchart:
+    rankSpacing: 12
+    nodeSpacing: 12
+    wrappingWidth: 240
+---
+flowchart TD
+  subgraph TODAY["Today"]
+    direction TB
+    T1["`**Draft**<br/>+sase do it +bo`"]
+    T2["`**Ctrl+F +bob**`"]
+    T3["`**+bob do it**`"]
+    T1 -->|"only path"| T2
+    T2 --> T3
+  end
+  subgraph PROPOSED["Proposed"]
+    direction TB
+    P1["`**Draft**<br/>+sase do it +bo`"]
+    P2{{"`**Which accept?**`"}}
+    P3["`**Replace**<br/>+bob do it`"]
+    P4["`**Add**<br/>+sase +bob do it`"]
+    P1 --> P2
+    P2 -->|"Ctrl+F"| P3
+    P2 -.->|"g+"| P4
+  end
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef proposed stroke-dasharray:5 3
+  class T1,P1 focus
+  class T2,P2 decision
+  class T3,P3,P4 outcome
+  class P4 proposed
+  style TODAY fill:none,stroke:#6B7280
+  style PROPOSED fill:none,stroke:#3B78C2
