@@ -1,0 +1,34 @@
+---
+title: "Which annotations change the not-ready records?"
+accTitle: "Annotation disposition for the not-ready section"
+accDescr: "Page 9 heading and contradiction comments update records; page 7 is this task; page 8 is emphasis; other PDFs stay out of this pass."
+config:
+  flowchart:
+    rankSpacing: 16
+    nodeSpacing: 16
+    wrappingWidth: 200
+---
+flowchart TD
+  SRC["`**Research PDF**<br/>12 pages, 5 highlights`"]
+  P7{{"`**Page 7 comment?**`"}}
+  P8{{"`**Page 8 highlight?**`"}}
+  P9{{"`**Page 9 comment?**`"}}
+  META["`**Meta-task**<br/>This swarm`"]
+  EMPH["`**Emphasis only**<br/>Keep file-size argument<br/>and stealable takeaways`"]
+  HEAD["`**Heading comment**<br/>Too Complex card<br/>album label, contents H2`"]
+  TENSION["`**Contradiction comment**<br/>Too Complex, AI Slop,<br/>Fighting Slop cards<br/>plus Optimal Experience`"]
+  SRC ==> P7
+  P7 -->|"Address annotations"| META
+  P7 -->|"no other comment"| P8
+  P8 -->|"no comment text"| EMPH
+  P8 -->|"continue"| P9
+  P9 -->|"master factory heading"| HEAD
+  P9 -->|"quality vs slop"| TENSION
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  class SRC focus
+  class P7,P8,P9 decision
+  class HEAD,TENSION outcome
+  class META,EMPH muted
