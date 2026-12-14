@@ -1,0 +1,36 @@
+---
+title: "How should each remaining seed leave the seed pile?"
+accTitle: "Triage path for the two remaining SASE blog seed zettels"
+accDescr: "Both seeds stay in the v1 essay as folds. Teach to Learn Quote folds into the intro preamble. SASE v2 Rewrite folds into the AI Slop beat after Mentors."
+config:
+  layout: dagre
+  flowchart:
+    rankSpacing: 18
+    nodeSpacing: 18
+    wrappingWidth: 220
+---
+flowchart TD
+  SEED["`**Two seeds**<br/>teach_to_learn_quote<br/>sase_v2_rewrite`"]
+  Q1{{"`**In the v1 essay?**`"}}
+  PARK["`**Later or Cut**<br/>outside this piece`"]
+  Q2{{"`**Own 100–300 word beat?**`"}}
+  QUOTE["`**Teach to Learn Quote**<br/>Fold into intro preamble`"]
+  REWRITE["`**SASE v2 Rewrite**<br/>Fold into AI Slop after Mentors`"]
+  WRITE["`**status: to_write**<br/>prose still missing`"]
+
+  SEED ==> Q1
+  Q1 -->|No| PARK
+  Q1 ==>|Yes, both| Q2
+  Q2 -->|"No: quote, 1–3 sentences"| QUOTE
+  Q2 -->|"No: 1 of 4 playbook tests"| REWRITE
+  QUOTE ==> WRITE
+  REWRITE ==> WRITE
+
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  class SEED,WRITE focus
+  class Q1,Q2 decision
+  class QUOTE,REWRITE outcome
+  class PARK muted
