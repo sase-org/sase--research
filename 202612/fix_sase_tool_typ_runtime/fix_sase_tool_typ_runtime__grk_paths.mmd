@@ -1,0 +1,32 @@
+---
+title: "Why does typical runtime vanish when the header expands?"
+accTitle: "Compact chip prints typical; expanded Tool runs field does not"
+accDescr: "The same ToolRunGlance.typical_ms value is printed in the collapsed header chip and used only for amber color in the expanded Tool runs field."
+config:
+  flowchart:
+    rankSpacing: 14
+    nodeSpacing: 16
+    wrappingWidth: 260
+---
+flowchart TD
+  Glance["`**ToolRunGlance.typical_ms**<br/>median of last 30 native samples`"]
+  D{{"`**Header expanded?**`"}}
+  Compact["`**header_chip_text**<br/>prints elapsed / typ`"]
+  Field["`**tool_runs_field_entries**<br/>live text is label k/n id`"]
+  Amber["`**Amber style only**<br/>elapsed greater than typical`"]
+  Shown["`**typ 21m00s visible**<br/>collapsed chip`"]
+  Hidden["`**typ omitted**<br/>expanded Tool runs field`"]
+  Glance --> D
+  D -->|No d collapsed| Compact
+  D -->|Yes d expanded| Field
+  Compact ==> Shown
+  Field --> Amber
+  Field --> Hidden
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef risk fill:#FDECEC,stroke:#C0392B,stroke-width:1.5px,color:#5F1414
+  class Glance focus
+  class D decision
+  class Compact,Shown outcome
+  class Field,Amber,Hidden risk
