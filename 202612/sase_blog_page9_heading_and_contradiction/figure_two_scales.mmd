@@ -1,0 +1,38 @@
+---
+title: "Why don't §1 rigor, §5 self-hosting, and §4 slop contradict?"
+accTitle: "Two scales of code quality across sections 1, 4, and 5"
+accDescr: "Section 1 enforces per-change rigor so each commit passes checks; Section 5 repeats that across 96 percent self-hosted commits in the same repo; Section 4 shows feature sprawl and four AI slop kinds accumulating between clean commits."
+config:
+  flowchart:
+    rankSpacing: 18
+    nodeSpacing: 18
+    wrappingWidth: 260
+---
+flowchart TB
+  subgraph LOCAL["§1: Per-change scale (enforced per diff)"]
+    direction TB
+    BET["`**Cockpit trade**<br/>Operator control, gates, deterministic checks`"]
+    CLEAN["`**Locally clean commits**<br/>Small files, passing lint and tests`"]
+    BET -->|enforces per diff| CLEAN
+  end
+
+  SELF["`**§5: 96% self-hosting**<br/>SASE agents author SASE in the same repo`"]
+  CLEAN -->|repeats across ~10K commits| SELF
+
+  subgraph GLOBAL["§4: Codebase scale (slips between clean commits)"]
+    direction TB
+    SPRAWL["`**No feature policy**<br/>239 of 3,755 catalog surfaces used`"]
+    SLOP["`**Four AI slop kinds**<br/>Cruft, unused features, duplicates, prompt debt`"]
+  end
+
+  SELF -->|no system-level pruning| SPRAWL
+  SELF -->|each instance passed CI| SLOP
+
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef risk fill:#FDECEC,stroke:#C0392B,stroke-width:1.5px,color:#5F1414
+  class BET,SELF focus
+  class CLEAN outcome
+  class SPRAWL,SLOP risk
+  style LOCAL fill:none,stroke:#3B78C2
+  style GLOBAL fill:none,stroke:#C0392B
