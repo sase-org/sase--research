@@ -1,0 +1,29 @@
+---
+title: "When should the album change relative to bob-cli-xs?"
+accTitle: "Album change timing versus the Prose Albums epic"
+accDescr: "Dictate the aside into How I use SASE now. If migrate_pilot has not inventoried arrow lines, move those four arrows under section 2 and leave sections 6 and 7 numbered. If it has, re-host in the Beats sheet after bind. Either path notes bob-cli-xs.12. Never hand-edit record files or wait for the epic to ship."
+config:
+  flowchart:
+    rankSpacing: 14
+    nodeSpacing: 16
+    wrappingWidth: 240
+---
+flowchart TD
+  DICT["`**Dictate the aside into §2 now**<br/>The post never waits on the epic`"]
+  Q1{{"`**Has migrate_pilot inventoried arrows?**`"}}
+  ARROWS["`**Move four arrows under §2**<br/>Do not renumber §6 or §7`"]
+  SHEET["`**Re-host in the Beats sheet after bind**`"]
+  NOTE["`**Note on bob-cli-xs.12**<br/>Hosts follow How I use SASE`"]
+  FORBID["`**Never hand-edit record files**`"]
+  DICT ==> Q1
+  Q1 -->|No| ARROWS
+  Q1 -->|Yes| SHEET
+  ARROWS --> NOTE
+  SHEET --> NOTE
+  NOTE --> FORBID
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  class DICT,NOTE focus
+  class Q1 decision
+  class ARROWS,SHEET,FORBID outcome
