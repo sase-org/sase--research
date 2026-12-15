@@ -1,0 +1,63 @@
+---
+title: "Which repo owns each layer of the Bob-SASE loop?"
+accTitle: "Repo ownership and epic layering across Obsidian, bob-cli, sase-bob, and sase-core"
+accDescr: "Four repo boundaries partition the loop. bob-plugins renders chips, Agent Card, Delegate, and Agents dash from cached notes. bob-cli owns all vault writes. sase-bob runs the pinned intake and harvest routine on athena. sase-core and sase enforce approved launch, return evidence, and delegated task completion."
+config:
+  flowchart:
+    rankSpacing: 22
+    nodeSpacing: 14
+    wrappingWidth: 220
+---
+flowchart TB
+  subgraph OBS["Obsidian · bob-plugins (display only)"]
+    direction TB
+    CHIP["`**Live · Epic 1**<br/>Agent chip + glyph`"]
+    CARD["`**Epic 3 · Agent Card**<br/>Review, accept, redo`"]
+    MIXUI["`**Epic 4 · Delegate + Dash**<br/>Preview route + cockpit`"]
+    CHIP ~~~ CARD ~~~ MIXUI
+  end
+
+  subgraph BOB["Vault Writer · bob-cli (Rust)"]
+    direction TB
+    NOTE["`**Live · Agent Notes**<br/>One task write; offline img/`"]
+    BIND["`**Live + Epic 2 · Bind**<br/>Adopt claim, writer pin, refuse`"]
+    NOTE ~~~ BIND
+  end
+
+  subgraph BRIDGE["Bridge · sase-bob (athena routine)"]
+    direction TB
+    INTAKE["`**Epic 2 · Dispatch**<br/>Settle, draft, claim, harvest`"]
+    MODES["`**Epic 4 · Real Mix**<br/>Plan, research, dispatch_ok`"]
+    INTAKE ~~~ MODES
+  end
+
+  subgraph CORE["Host & Beads · sase-core + sase"]
+    direction TB
+    SUBMIT["`**Live · Scheme + Submit**<br/>bob:req key; bead work`"]
+    ENFORCE["`**Epic 3 · Enforcement**<br/>launch: auto + return gate`"]
+    TCLOSE["`**Epic 4 · Task Close**<br/>Epic land closes parent task`"]
+    SUBMIT ~~~ ENFORCE ~~~ TCLOSE
+  end
+
+  OBS -->|reads cache; actions via bob| BOB
+  BRIDGE ==>|guarded JSON verbs| BOB
+  BRIDGE -->|beads, launches, host facts| CORE
+
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  classDef proposed stroke-dasharray:5 3
+
+  class CHIP,NOTE,SUBMIT outcome
+  class BIND,INTAKE,CARD,ENFORCE focus
+  class MIXUI,MODES,TCLOSE muted
+  class CARD proposed
+  class MIXUI proposed
+  class INTAKE proposed
+  class MODES proposed
+  class ENFORCE proposed
+  class TCLOSE proposed
+  style OBS fill:none,stroke:#6B7280
+  style BOB fill:none,stroke:#2E7D4F
+  style BRIDGE fill:none,stroke:#3B78C2
+  style CORE fill:none,stroke:#3B78C2
