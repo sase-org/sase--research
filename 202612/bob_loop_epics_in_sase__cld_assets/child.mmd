@@ -1,0 +1,34 @@
+---
+title: "How does one XL phase become a finished epic?"
+accTitle: "XL phase to child epic"
+accDescr: "An XL phase agent plans first, its epic plan is auto-approved under the standard autonomy profile and launched as a child epic, whose land closes the phase and releases the next umbrella phase; failures surface as stranded beads and wait-check alerts."
+config:
+  flowchart:
+    rankSpacing: 22
+    nodeSpacing: 18
+    wrappingWidth: 260
+---
+flowchart TD
+  P["`**Phase agent U.2**<br/>@xlarge model, plans first`"]
+  Q{{"`**Autonomy profile?**`"}}
+  C["`**Child epic U.2.1**<br/>created beneath the phase`"]
+  H["`**Plan waits for Bryan**<br/>tale profile only`"]
+  CP["`**Child phases U.2.1.N**<br/>one coding agent each`"]
+  CL["`**Child land U.2.1.land**<br/>closes the child epic`"]
+  UP["`**Upward close cascade**<br/>closes phase U.2`"]
+  NX["`**Next umbrella phase U.3**<br/>its bead wait releases`"]
+  ST["`**Failure is visible**<br/>STRANDED badge, red wait alert`"]
+  P -->|"proposes an epic plan"| Q
+  Q ==>|"standard: auto-approve"| C
+  Q -.->|"tale"| H
+  C --> CP
+  CP --> CL
+  CL --> UP
+  UP --> NX
+  CP -.->|"agent fails or host reboots"| ST
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef risk fill:#FDECEC,stroke:#C0392B,stroke-width:1.5px,color:#5F1414
+  class P,C,CP,CL,UP,NX focus
+  class Q,H decision
+  class ST risk

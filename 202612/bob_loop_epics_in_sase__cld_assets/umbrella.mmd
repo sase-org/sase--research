@@ -1,0 +1,50 @@
+---
+title: "What runs when, and where is Bryan asked?"
+accTitle: "Umbrella epic for loop epics 2 to 5"
+accDescr: "After the umbrella is approved, rails, dispatch, and the dev rename start in parallel. Each epic, once landed, starts the next epic and also opens its own rollout gate. Rollout gates queue in order without blocking the build chain. The umbrella land waits for every phase."
+config:
+  flowchart:
+    rankSpacing: 18
+    nodeSpacing: 14
+    wrappingWidth: 220
+---
+flowchart TD
+  G0{{"`**Gate: approve umbrella**<br/>5 decisions, defaults set`"}}
+  B1["`**beads-1**<br/>dev project, not ours`"]
+  R["`**rails** · XL<br/>sase fixes for long runs`"]
+  D["`**Epic 2 · dispatch** · XL`"]
+  N["`**dev-rename** · M<br/>1 push gate`"]
+  E["`**Epic 3 · enforcement** · XL`"]
+  M["`**Epic 4 · real mix** · XL`"]
+  L5["`**Epic 5 · delight** · XL<br/>optional, by decision`"]
+  O2{{"`**rollout-2 gate**`"}}
+  O3{{"`**rollout-3 gate**`"}}
+  O4{{"`**rollout-4 gate**`"}}
+  O5{{"`**rollout-5 gate**`"}}
+  LAND["`**Umbrella land**<br/>one closing report`"]
+  G0 --> R
+  G0 ==> D
+  G0 --> N
+  B1 -.->|"closing<br/>releases it"| N
+  D --> E
+  R --> E
+  E --> M
+  M --> L5
+  D --> O2
+  E --> O3
+  O2 --> O3
+  M --> O4
+  O3 --> O4
+  L5 --> O5
+  O4 --> O5
+  O5 --> LAND
+  N --> LAND
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  classDef proposed stroke-dasharray:5 3
+  class R,D,N,E,M,L5,LAND focus
+  class G0,O2,O3,O4,O5 decision
+  class B1 muted
+  class L5 proposed
+  class O5 proposed
