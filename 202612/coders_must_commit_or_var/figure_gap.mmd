@@ -1,0 +1,39 @@
+---
+title: "Where does a silent coder finish hide?"
+accTitle: "Today versus proposed expected-commit check"
+accDescr: "Dirty trees already require a declaration. Clean expected-commit trees are the silent hole; the host should demand a stitch or a published reason."
+config:
+  layout: dagre
+  flowchart:
+    rankSpacing: 12
+    nodeSpacing: 36
+    wrappingWidth: 260
+---
+flowchart LR
+  subgraph TODAY["Today"]
+    direction TB
+    TD["`**Dirty tree**`"]
+    TC["`**Clean tree**`"]
+    TDEC["`**Declare or defer**`"]
+    TSIL["`**Silent DONE**`"]
+    TD -->|"must submit"| TDEC
+    TC -->|"no payload"| TSIL
+  end
+  subgraph PROPOSED["Proposed"]
+    direction TB
+    PD["`**Dirty tree**`"]
+    PC["`**Clean tree**`"]
+    PDEC["`**Declare or defer**`"]
+    PCHK["`**Stitch or reason**`"]
+    PD -->|"must submit"| PDEC
+    PC -->|"expect stitch"| PCHK
+  end
+  TC -.->|"same clean finish"| PC
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef risk fill:#FDECEC,stroke:#C0392B,stroke-width:1.5px,color:#5F1414
+  class TD,PD,TDEC,PDEC,PCHK focus
+  class TC,PC outcome
+  class TSIL risk
+  style TODAY fill:none,stroke:#3B78C2
+  style PROPOSED fill:none,stroke:#2E7D4F
