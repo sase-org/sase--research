@@ -1,0 +1,26 @@
+---
+title: "Who writes what during one delegated run?"
+accTitle: "Write ownership in one delegated run"
+accDescr: "Bryan tags and settles in Obsidian. The sase-bob conductor reads the vault through bob, creates the bead, and asks bob to write the wire, run note, and return. SASE launches the agent, which writes only to its bead. Bob never calls sase, and the agent never touches the vault."
+config:
+  sequence:
+    actorMargin: 12
+    width: 90
+    messageMargin: 18
+    boxMargin: 4
+---
+sequenceDiagram
+  autonumber
+  participant H as Bryan
+  participant B as bob
+  participant C as conductor
+  participant S as sase
+  H->>B: add #35;sase
+  C->>B: scan requests
+  C->>S: create bead (ready)
+  C->>B: write wire + run note
+  Note over S: agent (name = bead id) runs,<br/>adds evidence,<br/>closes bead
+  C->>S: read bead
+  C->>B: publish evidence, set [/]
+  H->>B: verify, close [x]
+  C->>B: settle run note

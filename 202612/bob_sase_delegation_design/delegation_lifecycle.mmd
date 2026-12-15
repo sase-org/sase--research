@@ -1,0 +1,35 @@
+---
+title: "Who may move a delegated Bob task?"
+accTitle: "Delegated Bob task lifecycle"
+accDescr: "Bryan's #sase tag requests a run; the conductor creates the bead and wire; auto-launch or the TaskTriage gate starts the agent; the agent works and either asks a question or closes its bead with evidence; the conductor returns the task to Pending; only Bryan settles it or re-tags for another generation."
+config:
+  state:
+    nodeSpacing: 22
+    rankSpacing: 26
+---
+stateDiagram-v2
+  direction TB
+  state "Requested (#sase)" as REQ
+  state "Queued (bead + wire)" as QUEUED
+  state "Running (agent = bead id)" as RUN
+  state "Needs you (gate)" as ASK
+  state "Held or failed (gate)" as FAIL
+  state "Returned ([/] + evidence)" as RET
+  state "Settled by Bryan" as DONE
+
+  REQ --> QUEUED: next tick
+  QUEUED --> RUN: launch
+  RUN --> ASK: asks
+  ASK --> RUN: answered
+  RUN --> FAIL: fails twice
+  FAIL --> RUN: relaunch
+  RUN --> RET: evidence + close
+  RET --> DONE: verifies
+  RET --> REQ: re-add #sase
+
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef risk fill:#FDECEC,stroke:#C0392B,stroke-width:1.5px,color:#5F1414
+  class REQ,QUEUED,RUN,ASK focus
+  class RET,DONE outcome
+  class FAIL risk
