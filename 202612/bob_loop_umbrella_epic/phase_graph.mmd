@@ -1,0 +1,48 @@
+---
+title: "Where does Bryan decide in the umbrella epic?"
+accTitle: "Umbrella epic phase graph with human gates"
+accDescr: "After one plan approval the build phases run unattended; each epic's live install waits at its own rollout gate; delight is an explicit decision."
+config:
+  flowchart:
+    rankSpacing: 14
+    nodeSpacing: 12
+    wrappingWidth: 150
+---
+flowchart TD
+  PREP["`**prep · M**<br/>retire watcher`"]
+  RAILS["`**rails · L**<br/>reboot-safe waits`"]
+  PILOT["`**pilot · M**<br/>identity live`"]
+  RENAME["`**dev-rename · M**<br/>beads-N to dev-N`"]
+  DISPATCH["`**dispatch · XL**<br/>epic 2: tag loop`"]
+  ENFORCE["`**enforcement · XL**<br/>epic 3: evidence`"]
+  MIX["`**real-mix · XL**<br/>epic 4: all modes`"]
+  DELIGHT["`**delight · XL**<br/>epic 5 · D5`"]
+  R2{{"`**Go live? ep 2**`"}}
+  R3{{"`**Go live? ep 3**`"}}
+  R4{{"`**Go live? ep 4**`"}}
+  R5{{"`**Go live? ep 5**`"}}
+  PREP --> PILOT
+  PREP --> RENAME
+  PREP ==> DISPATCH
+  DISPATCH ==> ENFORCE
+  RAILS --> ENFORCE
+  ENFORCE ==> MIX
+  MIX -.-> DELIGHT
+  DISPATCH --> R2
+  PILOT --> R2
+  ENFORCE --> R3
+  R2 --> R3
+  MIX --> R4
+  R3 --> R4
+  DELIGHT -.-> R5
+  R4 -.-> R5
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  classDef proposed stroke-dasharray:5 3
+  class PREP,RAILS,PILOT,RENAME focus
+  class DISPATCH,ENFORCE,MIX outcome
+  class R2,R3,R4,R5 decision
+  class DELIGHT muted
+  class DELIGHT proposed
