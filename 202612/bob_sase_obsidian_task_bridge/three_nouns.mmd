@@ -1,0 +1,30 @@
+---
+title: "Which noun owns which kind of work?"
+accTitle: "Bob task, SASE bead, and SASE goal"
+accDescr: "A Bob task is the person's GTD commitment. A task bead is the agent's work unit. A SASE goal is a person-owned outcome. Opt-in delegation copies work onto a bead and evidence flows back. Goals stay off this bridge."
+config:
+  flowchart:
+    rankSpacing: 16
+    nodeSpacing: 18
+    wrappingWidth: 260
+---
+flowchart TB
+  subgraph PERSON["Person-owned"]
+    direction TB
+    TASK["`**Bob task**<br/>GTD commitment`"]
+    GOAL["`**SASE goal**<br/>durable outcome`"]
+  end
+  subgraph AGENT["Agent-owned"]
+    BEAD["`**Task bead**<br/>one agent work unit`"]
+  end
+  TASK ==>|"opt-in %sase"| BEAD
+  BEAD -->|"evidence drawer"| TASK
+  BEAD -.->|"optional later bind"| GOAL
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  class TASK focus
+  class BEAD outcome
+  class GOAL muted
+  style PERSON fill:none,stroke:#3B78C2
+  style AGENT fill:none,stroke:#2E7D4F
