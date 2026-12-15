@@ -1,0 +1,35 @@
+---
+title: "How should remaining loop work be sequenced?"
+accTitle: "Parent epic phases in the sase project"
+accDescr: "One plus-sase parent epic: small watcher cleanup, medium live pilot, then four xlarge loop phases with a stop-the-line after dispatch. Delight is optional."
+config:
+  flowchart:
+    rankSpacing: 14
+    nodeSpacing: 16
+    wrappingWidth: 240
+---
+flowchart TD
+  C["`**Cleanup**<br/>small: native wait`"]
+  P["`**Pilot**<br/>medium: live vault`"]
+  D["`**Dispatch**<br/>xlarge: #agent loop`"]
+  STOP{{"`**Loved yet?**`"}}
+  E["`**Enforcement**<br/>xlarge: return + card`"]
+  M["`**Mix**<br/>xlarge: plan/research`"]
+  L["`**Delight**<br/>xlarge, skippable`"]
+  C ==> P
+  P ==> D
+  D ==> STOP
+  STOP -->|Yes, continue| E
+  STOP -->|No, stop| HOLD["`**Hold later phases**<br/>dispatch is the product`"]
+  E --> M
+  M --> L
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  classDef proposed stroke-dasharray:5 3
+  class C,P focus
+  class D,E,M outcome
+  class STOP decision
+  class L,HOLD muted
+  class L proposed

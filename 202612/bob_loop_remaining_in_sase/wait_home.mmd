@@ -1,0 +1,27 @@
+---
+title: "Where should the beads-1 waiter live?"
+accTitle: "Native wait home versus custom systemd watcher"
+accDescr: "A plus-dev waiter counts as busy for beads-1 idle preflight, which is why a custom systemd unit exists. A plus-sase native wait sits outside that filter and shows as a WAITING row."
+config:
+  flowchart:
+    rankSpacing: 16
+    nodeSpacing: 20
+    wrappingWidth: 240
+---
+flowchart TD
+  Q{{"`**Does +dev idle preflight see it?**`"}}
+  CUSTOM["`**Custom systemd unit**<br/>Holds no agent row`"]
+  NATIVE["`**Native %wait on +sase**<br/>WAITING row, wait badge`"]
+  RENAME["`**Launch rename agent**<br/>session 1n1.f1`"]
+  Q -->|Yes, +dev waiter| CUSTOM
+  Q -->|No, +sase waiter| NATIVE
+  CUSTOM -->|"beads-1 closes"| RENAME
+  NATIVE -->|"beads-1 closes"| RENAME
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef risk fill:#FDECEC,stroke:#C0392B,stroke-width:1.5px,color:#5F1414
+  class Q decision
+  class CUSTOM risk
+  class NATIVE outcome
+  class RENAME focus

@@ -1,0 +1,38 @@
+---
+title: "Who admits a dispatched launch?"
+accTitle: "One admission authority versus dual caps"
+accDescr: "Bridge-side caps plus a later core move create two authorities that can both launch. A thin approved-launch field in sase-core during dispatch keeps one admission path."
+config:
+  flowchart:
+    rankSpacing: 14
+    nodeSpacing: 18
+    wrappingWidth: 240
+---
+flowchart TB
+  subgraph DUAL["Do not: two authorities"]
+    direction TB
+    BR["`**Bridge caps 12/5/8**`"]
+    SUB["`**submit_task_launch**`"]
+    LATER["`**Later core launch: auto**`"]
+    BR --> SUB
+    LATER -.->|"migration race"| SUB
+  end
+  subgraph ONE["Do: one authority"]
+    direction TB
+    F["`**launch: auto on bead**`"]
+    T["`**Triage tick + caps**`"]
+    SAME["`**same Launch API**`"]
+    F ==> T
+    T ==> SAME
+  end
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef risk fill:#FDECEC,stroke:#C0392B,stroke-width:1.5px,color:#5F1414
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  class BR,LATER risk
+  class SUB muted
+  class F,T,SAME outcome
+  class LATER proposed
+  classDef proposed stroke-dasharray:5 3
+  style DUAL fill:none,stroke:#C0392B
+  style ONE fill:none,stroke:#2E7D4F
