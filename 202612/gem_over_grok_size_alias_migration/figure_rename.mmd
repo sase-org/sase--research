@@ -1,0 +1,29 @@
+---
+title: "Should the five builtin size aliases be renamed?"
+accTitle: "Rename decision for @xsmall through @xlarge"
+accDescr: "Keep the @size identity because Rust maps each phase size to that alias. Optional short names belong as home synonyms or later init-time config."
+config:
+  flowchart:
+    rankSpacing: 12
+    nodeSpacing: 14
+    wrappingWidth: 260
+---
+flowchart TD
+  Q1{{"`**Does size still pick @size?**`"}}
+  KEEP["`**Keep @xsmall to @xlarge**<br/>Rust public_size_alias`"]
+  Q2{{"`**Need shorter names?**`"}}
+  SYN["`**Home synonyms**<br/>@xs @s @m @l @xl`"]
+  WAIT["`**Init-time config later**<br/>require-size-model-aliases`"]
+  BREAK["`**Sixth mapping table**<br/>sase-core plus ~90 files`"]
+  Q1 -->|"Yes, today"| KEEP
+  Q1 -->|"Break the identity"| BREAK
+  KEEP --> Q2
+  Q2 -->|"Personal typing"| SYN
+  Q2 -->|"Every install"| WAIT
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef risk fill:#FDECEC,stroke:#C0392B,stroke-width:1.5px,color:#5F1414
+  class Q1,Q2 decision
+  class KEEP,SYN,WAIT outcome
+  class BREAK risk

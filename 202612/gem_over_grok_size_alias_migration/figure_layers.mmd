@@ -1,0 +1,38 @@
+---
+title: "Where should each gem-over-grok change live?"
+accTitle: "Three owners for the Gemini-over-Grok work"
+accDescr: "Catalog and size-alias retune live in sase; custom @xxl and lead defaults live in sase-research-artifacts; the rsa snippet lives in chezmoi."
+config:
+  flowchart:
+    rankSpacing: 14
+    nodeSpacing: 16
+    wrappingWidth: 260
+---
+flowchart TB
+  subgraph SASE["sase"]
+    direction TB
+    CAT["`**Catalog first**<br/>Carbon, drop dead Flash`"]
+    ALIAS["`**Five size aliases**<br/>Neon in for Grok`"]
+  end
+  subgraph PLUGIN["sase-research-artifacts"]
+    direction TB
+    XXL["`**Custom @xxl**<br/>Fable then Carbon`"]
+    LEAD["`**Lead defaults**<br/>@xxl for consolidator`"]
+  end
+  subgraph HOME["chezmoi"]
+    direction TB
+    RSA["`**rsa snippet**<br/>Grok off, lead @xxl`"]
+  end
+  CAT ==> ALIAS
+  CAT ==> XXL
+  XXL ==> LEAD
+  LEAD -.->|"after plugin ships"| RSA
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  class CAT,ALIAS focus
+  class XXL,LEAD outcome
+  class RSA muted
+  style SASE fill:none,stroke:#3B78C2
+  style PLUGIN fill:none,stroke:#2E7D4F
+  style HOME fill:none,stroke:#6B7280
