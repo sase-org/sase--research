@@ -3,8 +3,8 @@
 > **Research query:** What is the best way to add `role=<role>` to `%queue`, so that Bryan can target only the worker
 > turns of a session, or of the epic it creates? Is this a good idea?
 >
-> Builds on [Better agent roles](worker_role_requests/worker_role_requests__final.md) and
-> [Can `%queue` cover a whole agent session?](session_wide_queue_capacity.md)
+> Builds on [Better agent roles](../worker_role_requests/worker_role_requests__final.md) and
+> [Can `%queue` cover a whole agent session?](../session_wide_queue_capacity.md)
 
 ## Answer
 
