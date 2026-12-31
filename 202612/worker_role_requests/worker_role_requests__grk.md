@@ -5,7 +5,7 @@
 > capacity and weight of a role? Is the idea sound? What should change in the
 > requirements?
 
-Follows [Should the coder role become generic?](generic_agent_roles.md) and the
+Follows [Should the coder role become generic?](../generic_agent_roles.md) and the
 role weights that [sase-286](https://github.com/sase-org/sase--beads/blob/main/pages/sase-286/README.md)
 already shipped. Governed by
 `decisions:single-turn-agents`,

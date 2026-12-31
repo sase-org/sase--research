@@ -3,8 +3,8 @@
 > **Research query:** What is the best way to (1) let planners and researchers ask for the `worker` role when they
 > need to run heavy commands, and (2) let each project set the capacity and weight of each role? Is this a good idea?
 >
-> Follows [Should the new "coder" role become generic?](generic_agent_roles.md) and
-> [Should coders weigh 4 and planners weigh 1?](role_weighted_queue_capacity.md)
+> Follows [Should the new "coder" role become generic?](../generic_agent_roles.md) and
+> [Should coders weigh 4 and planners weigh 1?](../role_weighted_queue_capacity.md)
 
 ## Answer
 
