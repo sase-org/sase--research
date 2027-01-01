@@ -226,4 +226,4 @@ While a run is open, its agents come from the local agent index. My test query t
 - **sase-core:** `bead/standing.rs`, `bead/contribution.rs` and `axe_chop/standing.rs` under `crates/sase_core/src/`.
 - **sase-bob and bob-cli:** `src/bob_sase/standing_review.py`, `docs/dispatch.md`, and Bob's Agent Log decision, `agent-log-keeps-earlier-runs`.
 - **Decisions this follows:** `run-links-to-its-bead`, `rust-core-required`, `corpus-before-mechanism`, `agents-sync-publish-only`.
-- **Earlier research:** [standing tasks for scheduled work](../202612/standing_tasks_for_scheduled_work/standing_tasks_for_scheduled_work.md), which designed the current feature.
+- **Earlier research:** [standing tasks for scheduled work](../../202612/standing_tasks_for_scheduled_work/standing_tasks_for_scheduled_work.md), which designed the current feature.
